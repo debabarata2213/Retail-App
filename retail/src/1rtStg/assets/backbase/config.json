@@ -1,0 +1,28 @@
+{
+  "development": {
+    "debugEnable": true
+  },
+  "backbase": {
+    "serverURL": "https://app.mb-stg.reference.azure.backbaseservices.com",
+    "localModelPath": "$(contextRoot)/model.json",
+    "experience": "",
+    "version": "6.1.5",
+    "identity": {
+      "baseURL": "https://identity.mb-stg.reference.azure.backbaseservices.com",
+      "realm": "retail",
+      "clientId": "mobile-client",
+      "applicationKey": "retail"
+    }
+  },
+  "custom": {
+    "default-http-headers": {
+      "X-REFERENCE-BAAS": "reference-mb-stg-167716df-66ae-8c30-dda9-cfe1209df4f9"
+    }
+  },
+  "persistentHeaders": {
+    "X-User-Context": [
+      "app.mb-stg.reference.azure.backbaseservices.com"
+    ]
+  },
+  "bankTimeZone": "Europe/Amsterdam"
+}

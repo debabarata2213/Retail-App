@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/navigation_accounts"
+    android:label="Accounts tab"
+
+    app:startDestination="@+id/accountsAndTransactionsJourney">
+
+    <fragment
+        android:id="@+id/accountsAndTransactionsJourney"
+        android:name="com.backbase.android.retail.journey.accounts_and_transactions.AccountsAndTransactionsJourney"
+        android:label="Accounts &amp; Transactions Journey">
+
+        <action
+            android:id="@+id/action_accountTransactions_to_accountStatementsJourney"
+            app:destination="@+id/accountStatementsJourney"
+            app:enterAnim="@anim/transition_slide_and_fade_in"
+            app:exitAnim="@anim/transition_fade_out"
+            app:popEnterAnim="@anim/transition_fade_in"
+            app:popExitAnim="@anim/transition_slide_and_fade_out" />
+
+    </fragment>
+
+    <fragment
+        android:id="@+id/accountStatementsJourney"
+        android:name="com.backbase.android.retail.journey.accountstatements.AccountStatementsJourney"
+        android:label="Accounts Statements Journey" />
+
+</navigation>

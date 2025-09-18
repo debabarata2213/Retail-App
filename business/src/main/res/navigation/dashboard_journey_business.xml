@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/dashboard_journey_container"
+    app:startDestination="@id/bb_dashboard_journey_dashboardFragment">
+
+    <fragment
+        android:id="@+id/bb_dashboard_journey_dashboardFragment"
+        android:name="com.backbase.android.journey.dashboard.view.DashboardFragment"
+        tools:layout="@layout/bb_dashboard_journey_overview_screen">
+
+        <action
+            android:id="@+id/action_bb_dashboard_journey_dashboardFragment_to_dashboardIntroFragment"
+            app:destination="@id/dashboardIntroFragment" />
+        <action
+            android:id="@+id/action_bb_dashboard_journey_dashboardFragment_to_reorderTilesFragment"
+            app:destination="@+id/bb_dashboard_journey_reorderTilesFragment" />
+        <action
+            android:id="@+id/action_bb_dashboard_journey_dashboardFragment_to_contacts_manager_journey_form_launcher"
+            app:destination="@id/contacts_manager_journey_form_launcher" />
+        <action
+            android:id="@+id/action_bb_dashboard_journey_dashboardFragment_to_business_payments_journey"
+            app:destination="@id/business_payments_journey" />
+        <action
+            android:id="@+id/action_bb_dashboard_journey_dashboardFragment_to_retail_rdc_journey"
+            app:destination="@id/remoteDepositCaptureJourney" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/dashboardIntroFragment"
+        android:name="com.backbase.android.journey.dashboard.edit.view.EditDashboardIntroScreen"
+        android:label="DashboardIntroFragment">
+        <argument
+            android:name="bottom_navigation_bundle"
+            android:defaultValue="HIDE"
+            app:argType="string" />
+        <action
+            android:id="@+id/action_dashboardIntroFragment_to_reorderTilesFragment"
+            app:destination="@id/bb_dashboard_journey_reorderTilesFragment"
+            app:popUpTo="@id/bb_dashboard_journey_dashboardFragment" />
+
+    </fragment>
+
+    <fragment
+        android:id="@+id/bb_dashboard_journey_reorderTilesFragment"
+        android:name="com.backbase.android.journey.dashboard.edit.view.ReorderTilesFragment"
+        android:label="ReorderTilesFragment">
+        <argument
+            android:name="bottom_navigation_bundle"
+            android:defaultValue="HIDE"
+            app:argType="string" />
+        <action
+            android:id="@+id/action_bb_dashboard_journey_reorderTilesFragment_to_bb_dashboard_journey_quickActionTileReorderFragment"
+            app:launchSingleTop="true"
+            app:destination="@id/bb_dashboard_journey_quickActionTileReorderFragment"
+            />
+    </fragment>
+    <fragment
+        android:id="@+id/bb_dashboard_journey_quickActionTileReorderFragment"
+        android:name="com.backbase.android.journey.dashboard.edit.view.QuickActionTileReorderFragment"
+        android:label="QuickActionTileReorderFragment">
+    </fragment>
+    <fragment
+        android:id="@+id/remoteDepositCaptureJourney"
+        android:name="com.backbase.android.retail.journey.rdc.RdcJourney"
+        android:label="Remote Deposit Capture Journey">
+        <argument
+            android:name="bottom_navigation_bundle"
+            android:defaultValue="HIDE"
+            app:argType="string" />
+    </fragment>
+    <include app:graph="@navigation/contacts_manager_journey_form_launcher" />
+    <include app:graph="@navigation/business_omni_payments_journey" />
+</navigation>

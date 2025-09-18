@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/approvalsDashboardJourney">
+
+    <fragment
+        android:id="@+id/approvalsDashboardJourney"
+        android:name="com.backbase.android.business.journey.approvals_dashboard.view.ApprovalsDashboardFragment">
+
+        <action
+            android:id="@+id/action_global_to_approvals_journey"
+            app:destination="@id/approvals_journey"
+            app:enterAnim="@anim/bb_default_enter"
+            app:exitAnim="@anim/bb_default_exit"
+            app:popEnterAnim="@anim/bb_default_pop_enter"
+            app:popExitAnim="@anim/bb_default_pop_exit" />
+
+        <action
+            android:id="@+id/action_global_to_cmj_pending_approvals_container"
+            app:destination="@id/cmj_pending_approvals_container"
+            app:enterAnim="@anim/bb_default_enter"
+            app:exitAnim="@anim/bb_default_exit"
+            app:popEnterAnim="@anim/bb_default_pop_enter"
+            app:popExitAnim="@anim/bb_default_pop_exit" />
+
+        <action
+            android:id="@+id/action_global_to_cmj_my_approvals_container"
+            app:destination="@id/cmj_my_approvals_container"
+            app:enterAnim="@anim/bb_default_enter"
+            app:exitAnim="@anim/bb_default_exit"
+            app:popEnterAnim="@anim/bb_default_pop_enter"
+            app:popExitAnim="@anim/bb_default_pop_exit" />
+
+    </fragment>
+
+    <include app:graph="@navigation/approvals_journey" />
+    <include app:graph="@navigation/cmj_pending_approvals_container" />
+    <include app:graph="@navigation/cmj_my_approvals_container" />
+
+</navigation>

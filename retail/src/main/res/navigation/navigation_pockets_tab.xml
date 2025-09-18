@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/navigation_pockets"
+    android:label="Pockets tab"
+    app:startDestination="@+id/pocketsJourney">
+
+    <fragment
+        android:id="@+id/pocketsJourney"
+        android:name="com.backbase.android.retail.journey.pockets.PocketsJourney"
+        android:label="Pockets Journey" />
+
+</navigation>

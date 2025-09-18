@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-permission android:name="android.permission.USE_BIOMETRIC" />
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+
+    <application
+        android:name=".RetailApplication"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.Backbase.USPrototype"
+        tools:targetApi="34">
+
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.provider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/filepaths"
+                tools:replace="android:resource"/>
+        </provider>
+
+        <activity
+            android:name=".RetailActivity"
+            android:exported="true"
+            android:screenOrientation="portrait"
+            android:launchMode="singleTask">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+
+            <intent-filter>
+                <data
+                    android:host="backbase"
+                    android:scheme="yodlee-open-banking" />
+                <action android:name="android.intent.action.VIEW" />
+
+                <category android:name="android.intent.category.BROWSABLE" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <service
+            android:name="com.backbase.mobilenotifications.firebase.FirebaseService"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.google.firebase.MESSAGING_EVENT" />
+            </intent-filter>
+        </service>
+
+        <meta-data
+            android:name="com.google.android.gms.version"
+            android:value="@integer/google_play_services_version" />
+
+        <!--TODO - Provide a valid Google Maps API key in your local.properties file. e.g GOOGLE_MAPS_API_KEY=[your_api_key] -->
+        <meta-data
+            android:name="com.google.android.geo.API_KEY"
+            android:value="${GOOGLE_MAPS_API_KEY}" />
+
+        <meta-data
+            android:name="fr.antelop.application_id"
+            android:value="\${antelop_application_id}" />
+
+        <meta-data
+            android:name="fr.antelop.issuer_id"
+            android:value="${antelop_issuer_id}" />
+
+        <!-- The below meta-data is to mock the Google Pay app during "add your card to the google wallet" flow -->
+        <meta-data
+            android:name="fr.antelop.mock_google_pay"
+            android:value="${antelop_mock_google_pay}" />
+
+        <provider
+            android:name="com.backbase.android.retail.journey.accounts_and_transactions.transactions.export.ExportedTransactionsDocumentContentProvider"
+            android:authorities="${applicationId}.exportedTransactionsDocumentContentProvider"
+            android:exported="false"
+            android:grantUriPermissions="true" />
+
+        <provider
+            android:name="com.backbase.android.retail.journey.accounts_and_transactions.loan_document_viewer.SingleLoanDocumentContentProvider"
+            android:authorities="${applicationId}.singleLoanDocumentContentProvider"
+            android:exported="false"
+            android:grantUriPermissions="true" />
+
+    </application>
+
+</manifest>

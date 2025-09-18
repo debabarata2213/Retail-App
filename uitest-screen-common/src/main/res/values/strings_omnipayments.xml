@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="business_omnipayments_payment_menu_payment_wizard">Create Payment</string>
+    <string name="business_omnipayments_payment_menu_payment_wizard_desc">We will determine what payment type</string>
+    <string name="business_omnipayments_payment_menu_us_domestic_wire">Domestic • Wire</string>
+    <string name="business_omnipayments_payment_menu_us_domestic_wire_desc">Make local transfers in US</string>
+    <string name="business_omnipayments_payment_menu_international">Foreign Wire</string>
+    <string name="business_omnipayments_payment_menu_international_desc">Transfer money to other countries</string>
+    <string name="business_omnipayments_payment_menu_sepa">Domestic • SEPA</string>
+    <string name="business_omnipayments_payment_menu_sepa_desc">Make local transfers</string>
+
+    <string name="business_omnipayments_from_account_screen_title">From account</string>
+    <string name="business_omnipayments_transfer_to_screen_title">Transfer to</string>
+    <string name="business_omnipayments_transfer_details_screen_title">Transfer details</string>
+    <string name="business_omnipayments_transfer_options_screen_title">Transfer options</string>
+    <string name="business_omnipayments_review_transfer_screen_title">Review transfer</string>
+
+    <string name="business_omnipayments_add_beneficiary_button">New beneficiary</string>
+    <string name="business_omnipayments_beneficiary_details_screen_title">Beneficiary details</string>
+
+    <string name="business_omnipayments_add_payee_button">New payee</string>
+    <string name="business_omnipayments_payee_details_screen_title">Payee details</string>
+
+    <string name="business_omnipayments_accounts_search_hint">Search Accounts</string>
+    <string name="business_omnipayments_beneficiaries_search_hint">Search Beneficiaries</string>
+
+    <string name="business_omnipayments_amount_empty_validation_error">Enter amount</string>
+    <string name="business_omnipayments_amount_insufficient_funds_validation_error">Insufficient funds available</string>
+    <string name="business_omnipayments_invalid_iban_validation_error">Please enter IBAN</string>
+    <string name="business_omnipayments_country_empty_validation_error">Select country</string>
+    <string name="business_omnipayments_beneficiary_empty_validation_error">Please enter beneficiary name</string>
+    <string name="business_omnipayments_charge_bearer_validation_error">Select fee sharing option</string>
+    <string name="business_omnipayments_delivery_options_validation_error">Select delivery option</string>
+
+    <string name="business_omnipayments_amount">Amount</string>
+    <string name="business_omnipayments_amount_to_transfer">Amount to transfer</string>
+    <string name="business_omnipayments_amount_hint">0.00</string>
+    <string name="business_omnipayments_no_amount">No amount given</string>
+
+    <string name="business_omnipayments_payment_optional">Optional</string>
+    <string name="business_omnipayments_payment_input_title">Description</string>
+    <string name="business_omnipayments_payment_input_desc">Enter transfer description</string>
+
+    <string name="business_omnipayments_from_label">From</string>
+    <string name="business_omnipayments_to_label">To</string>
+
+    <string name="business_omnipayments_execution_date">Execution date</string>
+    <string name="business_omnipayments_once">Once</string>
+    <string name="business_omnipayments_daily">Daily</string>
+    <string name="business_omnipayments_weekly">Weekly</string>
+    <string name="business_omnipayments_biweekly">Bi Weekly</string>
+    <string name="business_omnipayments_monthly">Monthly</string>
+    <string name="business_omnipayments_quarterly">Quarterly</string>
+    <string name="business_omnipayments_yearly">Yearly</string>
+    <string name="business_omnipayments_until">till</string>
+    <string name="business_omnipayments_frequency_desc">%1$s (%2$s %3$s)</string>
+
+    <string name="business_omnipayments_transfer_desc">Transfer description</string>
+    <string name="business_omnipayments_transfer_fee_review_label">Transfer fee</string>
+    <string name="business_omnipayments_transfer_fee_label">Transfer fee (charged separately)</string>
+
+    <string name="business_omnipayments_today_lowercase_label">today</string>
+    <string name="business_omnipayments_submit_label">Submit</string>
+    <string name="business_omnipayments_continue_label">Continue</string>
+    <string name="business_omnipayments_country_label">Country</string>
+
+    <string name="business_omnipayments_sepa_beneficiary_name_label">Beneficiary name</string>
+    <string name="business_omnipayments_sepa_beneficiary_account_label">IBAN</string>
+    <string name="business_omnipayments_sepa_save_new_recipient">Save as a new contact</string>
+
+    <string name="business_omnipayments_international_message_to_beneficiary">Message to beneficiary</string>
+    <string name="business_omnipayments_international_beneficiary_address_new">Add beneficiary address</string>
+    <string name="business_omnipayments_international_beneficiary_address_edit">Beneficiary address</string>
+    <string name="business_omnipayments_international_bank_name">Bank name</string>
+    <string name="business_omnipayments_international_bank_name_required_error">Enter bank name</string>
+    <string name="business_omnipayments_international_bank_address_new">Add bank address</string>
+    <string name="business_omnipayments_international_bank_address_edit">Bank address</string>
+    <string name="business_omnipayments_international_how_fees_are_paid">How fees are paid</string>
+    <string name="business_omnipayments_international_charge_bearer_hint">- select -</string>
+    <string name="business_omnipayments_international_exchange_rate_label">Exchange rate:</string>
+    <string name="business_omnipayments_international_correspondent_bank">Correspondent bank</string>
+    <string name="business_omnipayments_international_intermediary_bank">Intermediary bank</string>
+    <string name="business_omnipayments_international_swift_bic_label">SWIFT/BIC code:</string>
+    <string name="business_omnipayments_international_you_pay">You pay</string>
+    <string name="business_omnipayments_international_charge_bearer_our_title">I pay all fees (OUR)</string>
+    <string name="business_omnipayments_international_charge_bearer_our_desc">The beneficiary receives the payment amount in full. You pay the fees charged by our bank initially (fees will be charged separately). You will also pay the fees charged by the payee’s bank, including any correspondent/intermediary fees (this could be days or weeks after you have made the payment).</string>
+    <string name="business_omnipayments_international_charge_bearer_ben_title">Beneficiary pays all fees (BEN)</string>
+    <string name="business_omnipayments_international_charge_bearer_ben_desc">The beneficiary pays any fees charged by our bank and/or the recipient bank (including any correspondent /intermediary fees). The beneficiary will typically receive the payment minus the transfer charges.</string>
+    <string name="business_omnipayments_international_charge_bearer_sha_title">Fees are shared (SHA)</string>
+    <string name="business_omnipayments_international_charge_bearer_sha_desc">You pay the fees charged by our bank (fees will be charged separately). The beneficiary will pay all fees charged by their bank, including any correspondent /intermediary fees.</string>
+    <string name="business_omnipayments_international_priority_title_norm">Standard</string>
+    <string name="business_omnipayments_international_priority_title_high">Urgent</string>
+    <string name="business_omnipayments_international_priority_title">%1$s • %2$s • %3$s</string>
+    <plurals name="business_omnipayments_international_priority_unit_hour">
+        <item quantity="one">hour</item>
+        <item quantity="other">hours</item>
+    </plurals>
+    <plurals name="business_omnipayments_international_priority_unit_business_days">
+        <item quantity="one">business day</item>
+        <item quantity="other">business days</item>
+    </plurals>
+    <plurals name="business_omnipayments_international_priority_unit_calendar_days">
+        <item quantity="one">calendar day</item>
+        <item quantity="other">calendar days</item>
+    </plurals>
+    <string name="business_omnipayments_international_priority_subtitle_max">Up to %1$d %2$s</string>
+    <string name="business_omnipayments_international_priority_subtitle_max_cutoff">Up to %1$d %2$s if received before %3$s</string>
+    <string name="business_omnipayments_international_priority_subtitle_min_max">%1$d-%2$d %3$s</string>
+    <string name="business_omnipayments_international_priority_subtitle_min_max_cutoff">%1$d-%2$d %3$s if received before %4$s</string>
+
+    <string name="business_omnipayments_us_wire_payee_address_new">Add payee address</string>
+    <string name="business_omnipayments_us_wire_payee_address_edit">Payee address</string>
+    <string name="business_omnipayments_us_wire_routing_transit_number">Routing transit number (ABA)</string>
+    <string name="business_omnipayments_us_wire_name">Name</string>
+    <string name="business_omnipayments_us_wire_message_to_payee">Message to payee</string>
+    <string name="business_omnipayments_us_wire_message_to_payee_input_desc">Message to payee</string>
+    <string name="business_omnipayments_us_wire_message_to_payee_bank">Message to payee bank</string>
+    <string name="business_omnipayments_us_wire_message_to_payee_bank_input_desc">Message to payee bank</string>
+    <string name="business_omnipayments_us_wire_bank_routing">Bank routing</string>
+    <string name="business_omnipayments_us_wire_payment_routing_subtitle">This option allows you to route a transfer via third party bank in case your bank doesn’t support Domestic Wire transfers.</string>
+
+    <string name="business_omnipayments_payment_wizard_beneficiary_bankNameSecondaryTitle">(optional)</string>
+    <string name="business_omnipayments_payment_wizard_beneficiary_unsupportedCountryErrorLabel">We don\'t support transfers to %1$s</string>
+    <string name="business_omnipayments_payment_wizard_payment_option_error_description">We\'re unable to display payment options. Retry now or try again later.</string>
+    <string name="business_omnipayments_payment_wizard_payment_description_header">Transfer description</string>
+    <string name="business_omnipayments_payment_wizard_payment_description_enter">Enter transfer description \n</string>
+    <string name="business_omnipayments_payment_wizard_charge_bearer_hint">Select sharing option</string>
+
+    <string name="business_omnipayments_transfer_dates_timezone">Transfer dates are based on Eastern time</string>
+
+    <string name="business_omnipayments_multiple_warnings_message">%1$d warnings found</string>
+    <string name="business_omnipayments_multiple_warnings_button_text">See details</string>
+    <string name="business_omnipayments_warnings_list_title">%1$d warnings</string>
+
+    <string name="business_omnipayments_warning_title_default">Warning</string>
+    <string name="business_omnipayments_warning_title_duplicate_payment">Potential duplicate</string>
+    <string name="business_omnipayments_warning_message_duplicate_payment">We have found a recent payment that looks similar to this one</string>
+    <string name="business_omnipayments_warning_btn_duplicate_payment">View duplicate</string>
+    <string name="business_omnipayments_warning_title_nsf">Review available funds</string>
+    <string name="business_omnipayments_warning_message_nsf">At this time, this account has insufficient funds. Before the scheduled transfer, make sure there are sufficient funds in this account.</string>
+</resources>

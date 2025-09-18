@@ -1,0 +1,161 @@
+name: "Distribute test app via Firebase App Distribution"
+
+on:
+  workflow_dispatch:
+    inputs:
+      deploy_retail:
+        type: boolean
+        description: 'Deploy Retail'
+        required: true
+        default: false
+      deploy_business:
+        type: boolean
+        description: 'Deploy Business'
+        required: true
+        default: false
+      environment:
+        description: 'Environment'
+        required: true
+        default: 'stg'
+        type: choice
+        options:
+          - dev
+          - stg
+          - prod
+          - 1rt-dev
+          - 1rt-stg
+          - 1rt-prod
+          - integration(only for retail)
+      calendar_version:
+        description: 'Calendar version associated with release. eg. `2024.10`.'
+        required: true
+#  push:  # Only for debug purposes, publishes both steps on every push to this branch
+#    branches:
+#      - firebase-app-distribution
+
+env:
+  APP_SIGN_KEYSTORE_PATH: /tmp/keystore
+  CACHE_BUNDLER: ~/.bundler
+
+jobs:
+  build:
+    name: Build and Deploy to Firebase
+    runs-on: macos-13
+    steps:
+      - name: Check required secrets
+        run: |
+          if [ -z "${{ secrets.FIREBASE_SERVICE_ACCOUNT }}" ]; then
+            echo "Error: FIREBASE_SERVICE_ACCOUNT secret is not set."
+            exit 1
+          fi
+
+      - uses: actions/checkout@v4
+      - name: Setup tools
+        uses: ./.github/actions/setup-environment
+        with:
+          secret_keystore: ${{ secrets.KEYSTORE }}
+          google_maps_api_key: ${{ secrets.GOOGLE_MAPS_API_KEY }}
+          identity_mailosaur_api_key: ${{ secrets.IDENTITY_MAILOSAUR_API_KEY }}
+          repo_username: ${{ secrets.BAAS_BB_ARTIFACTORY_ANDROID_USERNAME }}
+          repo_password: ${{ secrets.BAAS_BB_ARTIFACTORY_ANDROID_PASSWORD }}
+          fetch-depth: 2
+
+      - name: Create Firebase Service Account Credentials File
+        env:
+          JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }} # Required to ensure quotes stay in JSON file
+        run: echo $JSON >> ${{ runner.temp }}/firebase-service-account.json
+        shell: bash
+
+      - name: Map environment
+        env:
+          ENVIRONMENT: ${{ github.event.inputs.environment || env.ENVIRONMENT }}
+        run: |
+          case "${{ github.event.inputs.environment }}" in
+            dev)
+              echo "ENVIRONMENT=dev" >> $GITHUB_ENV
+              ;;
+            stg)
+              echo "ENVIRONMENT=stg" >> $GITHUB_ENV
+              ;;
+            prod)
+              echo "ENVIRONMENT=prod" >> $GITHUB_ENV
+              ;;
+            integration)
+              echo "ENVIRONMENT=integration" >> $GITHUB_ENV
+              ;;
+            1rt-dev)
+              echo "ENVIRONMENT=1rtDev" >> $GITHUB_ENV
+              ;;
+            1rt-stg)
+              echo "ENVIRONMENT=1rtStg" >> $GITHUB_ENV
+              ;;
+            1rt-prod)
+              echo "ENVIRONMENT=1rtProd" >> $GITHUB_ENV
+              ;;
+          esac
+
+      - name: Run security tools for Retail
+        if: ${{ (env.ENVIRONMENT == '1rtProd') && (github.event.inputs.deploy_retail == 'true') }}
+        env:
+          SECURITY_TOKEN: ${{ secrets.SECURITY_TOKEN }}
+          SECURITY_TOOL_REQUIRES_MTLS: 1
+          SECURITY_TOOL_MTLS_CERT: ${{ secrets.SECURITY_TOOL_MTLS_CERT }}
+          SECURITY_TOOL_MTLS_KEY: ${{ secrets.SECURITY_TOOL_MTLS_KEY }}
+          SECURITY_TOOL_MTLS_PWD: ${{ secrets.SECURITY_TOOL_MTLS_PWD }}
+        uses: backbase-common/workflows/.github/actions/security/generic@main
+        with:
+          type: android
+          name: retail-banking-app
+          version: ${{ github.event.inputs.calendar_version }}
+          gradle-project: retail
+          gradle-configuration: prodReleaseRuntimeClasspath
+
+      # Run Firebase deploy Retail only if deploy_retail is true
+      - name: Firebase deploy Retail
+        if: ${{ (success()) && (github.event.inputs.deploy_retail == 'true') }}
+        uses: ./.github/actions/fastlane
+        with:
+          firebase_service_account_path: ${{ runner.temp }}/firebase-service-account.json
+          lane_name: firebase_distribution
+          lane_options: '{ "conf": "${{ env.ENVIRONMENT }}", "app_module": "retail", "firebase_credentials": "${{ runner.temp }}/firebase-service-account.json" }'
+          cache_bundler: ${{ env.CACHE_BUNDLER }}
+          app_sign_key_alias: ${{ secrets.APP_SIGN_KEY_ALIAS }}
+          app_sign_key_password: ${{ secrets.APP_SIGN_KEY_PASSWORD }}
+          app_sign_store_password: ${{ secrets.APP_SIGN_STORE_PASSWORD }}
+          github_run_id: ${{ github.run_number }}
+          APP_VERSION_CODE: ${{ github.run_number }}
+          baas_bb_artifactory_android_username: ${{ secrets.BAAS_BB_ARTIFACTORY_ANDROID_USERNAME }}
+          baas_bb_artifactory_android_password: ${{ secrets.BAAS_BB_ARTIFACTORY_ANDROID_PASSWORD }}
+
+      - name: Run security tools for Business
+        if: ${{ (env.ENVIRONMENT == '1rtProd') && (github.event.inputs.deploy_business == 'true') }}
+        env:
+          SECURITY_TOKEN: ${{ secrets.SECURITY_TOKEN }}
+          SECURITY_TOOL_REQUIRES_MTLS: 1
+          SECURITY_TOOL_MTLS_CERT: ${{ secrets.SECURITY_TOOL_MTLS_CERT }}
+          SECURITY_TOOL_MTLS_KEY: ${{ secrets.SECURITY_TOOL_MTLS_KEY }}
+          SECURITY_TOOL_MTLS_PWD: ${{ secrets.SECURITY_TOOL_MTLS_PWD }}
+        uses: backbase-common/workflows/.github/actions/security/generic@main
+        with:
+          type: android
+          name: business-banking-app
+          version: ${{ github.event.inputs.calendar_version }}
+          gradle-project: business
+          gradle-configuration: prodReleaseRuntimeClasspath
+
+      # Run Firebase deploy Business only if deploy_business is true
+      - name: Firebase deploy Business
+        if: ${{ (success()) && (github.event.inputs.deploy_business == 'true') }}
+        uses: ./.github/actions/fastlane
+        with:
+          firebase_service_account_path: ${{ runner.temp }}/firebase-service-account.json
+          lane_name: firebase_distribution
+          lane_options: '{ "conf": "${{ env.ENVIRONMENT }}", "app_module": "business", "firebase_credentials": "${{ runner.temp }}/firebase-service-account.json" }'
+          cache_bundler: ${{ env.CACHE_BUNDLER }}
+          app_sign_key_alias: ${{ secrets.APP_SIGN_KEY_ALIAS }}
+          app_sign_key_password: ${{ secrets.APP_SIGN_KEY_PASSWORD }}
+          app_sign_store_password: ${{ secrets.APP_SIGN_STORE_PASSWORD }}
+          github_run_id: ${{ github.run_number }}
+          APP_VERSION_CODE: ${{ github.run_number }}
+          baas_bb_artifactory_android_username: ${{ secrets.BAAS_BB_ARTIFACTORY_ANDROID_USERNAME }}
+          baas_bb_artifactory_android_password: ${{ secrets.BAAS_BB_ARTIFACTORY_ANDROID_PASSWORD }}

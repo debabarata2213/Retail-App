@@ -1,0 +1,95 @@
+name: PR Template Validation
+
+on:
+  pull_request:
+    types: [opened, edited, synchronize]
+
+jobs:
+  # this job is needed when validate-pr-template won't work
+  # as Github actions requires at least 1 job to work.
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checking PR Template
+        run: echo "Checking PR Template"
+
+  validate-pr-template:
+    runs-on: ubuntu-latest
+    if: ${{ !startsWith(github.event.pull_request.head.ref, 'release/') && !startsWith(github.event.pull_request.head.ref, 'hotfix/') }}
+
+    steps:
+      # Step 1: Extract PR Description
+      - name: Get PR Description
+        id: get_pr_description
+        run: echo "${{ github.event.pull_request.body }}" > pr_description.txt
+
+      # Step 2: Create the validation script
+      - name: Create validation script
+        run: |
+          cat << 'EOF' > validate_section.sh
+          #!/bin/bash
+
+          validate_section() {
+            local section_title="$1"
+            local yes_text="$2"
+            local no_text="$3"
+            local grep_range="$4"
+
+            echo "Validating section: $section_title"
+
+            if grep "$section_title" pr_description.txt; then
+              # Check for the "Yes" and "No" checkboxes within the specified range
+              yes_checked=$(grep -A $grep_range "$section_title" pr_description.txt | grep "\- \[x\] $yes_text" | wc -l)
+              no_checked=$(grep -A $grep_range "$section_title" pr_description.txt | grep "\- \[x\] $no_text" | wc -l)
+
+              # Ensure that exactly one checkbox is checked in this section
+              if [[ "$yes_checked" -eq 1 && "$no_checked" -eq 0 ]]; then
+                echo "The 'Yes' checkbox is checked in the '$section_title' section."
+              elif [[ "$yes_checked" -eq 0 && "$no_checked" -eq 1 ]]; then
+                echo "The 'No' checkbox is checked in the '$section_title' section."
+              else
+                echo "ERROR: Exactly one checkbox ('Yes' or 'No') must be checked in the '$section_title' section."
+                exit 1  # Fail the job if both or neither are checked
+              fi
+            else
+              echo "ERROR: '$section_title' section is missing."
+              exit 1  # Fail the job if the section is missing
+            fi
+          }
+          EOF
+
+      # Step 3: Validate "Release notes" section
+      - name: Validate "Release notes" section
+        run: |
+          source ./validate_section.sh
+          validate_section "## 📄 Release notes was provided with explanations" "Yes" "No, not needed" 3
+
+      # Step 4: Validate "Feature tested" section
+      - name: Validate "Feature tested" section
+        run: |
+          source ./validate_section.sh
+          validate_section "## 🏃 Feature tested using Retail or Business App and STG" "Yes" "No, not needed" 3
+
+      # Step 5: Validate "Add new or adjust UI tests" section
+      - name: Validate "Add new or adjust UI tests" section
+        run: |
+          source ./validate_section.sh
+          validate_section "## ✅ Add new or adjust UI tests?" "Yes" "No, not needed" 3
+
+      # Step 6: Validate "Add new or adjust test in cucumber studio" section
+      - name: Validate "Add new or adjust test in cucumber studio" section
+        run: |
+          source ./validate_section.sh
+          validate_section "## 🥒 Add new or adjust test in cucumber studio?" "Yes" "No, not needed" 3
+
+      # Step 7: Validate "Product catalog updated with new features" section
+      - name: Validate "Product catalog updated with new features" section
+        run: |
+          source ./validate_section.sh
+          validate_section "## 📚 Product catalog updated with new features?" "Yes" "No, not needed" 3
+
+      # Step 8: Validate "Added new strings to strings.xml" section
+      - name: Validate "Added new strings to strings.xml" section
+        run: |
+          source ./validate_section.sh
+          validate_section "## 🌐 Added new strings to strings.xml?" "Yes" "No, not needed" 3

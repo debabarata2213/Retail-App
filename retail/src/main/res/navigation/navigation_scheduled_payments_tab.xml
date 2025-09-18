@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?><!-- Remove this file when you have all journeys -->
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/navigation_scheduled_payments_tab"
+    app:startDestination="@id/upcomingPaymentsJourney">
+
+    <fragment
+        android:id="@+id/upcomingPaymentsJourney"
+        android:name="com.backbase.android.retail.journey.payments.upcoming.UpcomingPaymentsJourney"
+        android:label="Upcoming Payments Journey">
+
+        <action
+            android:id="@+id/action_paymentJourney_to_upcomingPaymentsJourney"
+            app:destination="@id/upcomingPaymentsJourney"
+            app:enterAnim="@anim/transition_slide_and_fade_in"
+            app:exitAnim="@anim/transition_fade_out"
+            app:popEnterAnim="@anim/transition_fade_in"
+            app:popExitAnim="@anim/transition_slide_and_fade_out"
+            app:popUpTo="@id/upcomingPaymentsJourney"
+            app:popUpToInclusive="true" />
+
+        <action
+            android:id="@+id/action_upcomingPaymentsJourney_edit_payment"
+            app:destination="@id/paymentJourney"
+            app:enterAnim="@anim/transition_slide_and_fade_in"
+            app:exitAnim="@anim/transition_fade_out"
+            app:popEnterAnim="@anim/transition_fade_in"
+            app:popExitAnim="@anim/transition_slide_and_fade_out" />
+
+        <action
+            android:id="@+id/action_upcomingPaymentsJourney_edit_pockets_payment"
+            app:destination="@id/pocketsJourney"
+            app:enterAnim="@anim/transition_slide_and_fade_in"
+            app:exitAnim="@anim/transition_fade_out"
+            app:popEnterAnim="@anim/transition_fade_in"
+            app:popExitAnim="@anim/transition_slide_and_fade_out" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/paymentJourney"
+        android:name="com.backbase.android.retail.journey.payments.PaymentJourney"
+        android:label="Payment Journey" />
+
+    <fragment
+        android:id="@+id/pocketsJourney"
+        android:name="com.backbase.android.retail.journey.pockets.PocketsJourney"
+        android:label="Pockets Journey" />
+
+</navigation>

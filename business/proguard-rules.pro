@@ -1,0 +1,43 @@
+# Add project specific ProGuard rules here.
+# You can control the set of applied configuration files using the
+# proguardFiles setting in build.gradle.kts.
+#
+# For more details, see
+#   http://developer.android.com/guide/developing/tools/proguard.html
+
+# If your project uses WebView with JS, uncomment the following
+# and specify the fully qualified class name to the JavaScript interface
+# class:
+#-keepclassmembers class fqcn.of.javascript.interface.for.webview {
+#   public *;
+#}
+
+# Uncomment this to preserve the line number information for
+# debugging stack traces.
+#-keepattributes SourceFile,LineNumberTable
+
+# If you keep the line number information, uncomment this to
+# hide the original source file name.
+#-renamesourcefileattribute SourceFile
+# These rules are needed for Entrust SDK
+-keep class fr.antelop.exposed.** { *; }
+
+-keep, includedescriptorclasses  class fr.antelop.antelopsecurecmodule.** {
+   native <methods>;
+}
+
+-keep  class fr.antelop.antelopsecurecmodule.** {
+   *;
+}
+
+#Prevent SDK Callback classes to be obfuscated
+-keep public class * extends fr.antelop.sdk.WalletNotificationServiceCallback
+-keep public class * extends fr.antelop.sdk.transaction.hce.HceTransactionListener
+-keep public class * extends fr.antelop.sdk.sca.PushAuthenticationRequestListener
+
+-dontwarn fr.antelop.sdk.AsyncRequestType
+-dontwarn fr.antelop.sdk.EligibilityDenialReason
+-dontwarn fr.antelop.sdk.Product
+-dontwarn fr.antelop.sdk.authentication.CustomerAuthenticationMethodType
+-dontwarn fr.antelop.sdk.authentication.CustomerCredentialsRequiredReason
+-dontwarn fr.antelop.sdk.authentication.LocalAuthenticationErrorReason

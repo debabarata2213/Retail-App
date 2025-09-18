@@ -1,0 +1,64 @@
+name: "Setup environment with Java, Gradle & Cache"
+
+inputs:
+  secret_keystore:
+    description: "Keystore"
+    required: true
+  repo_username:
+    description: "Username for Backbase repo"
+    required: true
+  repo_password:
+    description: "Password for Backbase repo"
+    required: true
+  google_maps_api_key:
+    description: "Google Maps API Key"
+    required: false
+  identity_mailosaur_api_key:
+    description: "Mailosaur API Key for Identity"
+    required: false
+
+description: Setup environment
+runs:
+  using: "composite"
+  steps:
+    - name: Write key file
+      env:
+        AUTH: ${{ inputs.secret_keystore }}
+      run: echo $AUTH | base64 --decode > /tmp/keystore
+      shell: bash
+
+    - name: Checkout the repository
+      uses: actions/checkout@v4
+
+    - name: Restore gradle.properties
+      shell: bash
+      run: |
+        mkdir -p ~/.gradle/
+        touch ~/.gradle/gradle.properties
+        echo "backbaseRepoUsername=${{ inputs.repo_username }}" >> ~/.gradle/gradle.properties
+        echo "backbaseRepoPassword=${{ inputs.repo_password }}" >> ~/.gradle/gradle.properties 
+
+    - name: Create local.properties
+      run: |
+        touch local.properties | echo "GOOGLE_MAPS_API_KEY=${{ inputs.google_maps_api_key }}" >> local.properties
+        echo "IDENTITY_MAILOSAUR_API_KEY=${{ inputs.identity_mailosaur_api_key }}" >> local.properties
+      shell: bash
+
+    - name: Set up JDK
+      uses: actions/setup-java@v4
+      with:
+        distribution: 'zulu'
+        java-version: '17'
+
+    - name: Setup Ruby and Cache Bundler
+      uses: ruby/setup-ruby@v1
+      with:
+        ruby-version: '2.7.2'
+        bundler-cache: true
+
+    - name: Install Allure
+      shell: bash
+      run: |
+        echo Installing Allure ...
+        eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
+        brew install allure

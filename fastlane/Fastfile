@@ -1,0 +1,103 @@
+# This file contains the fastlane.tools configuration
+# You can find the documentation at https://docs.fastlane.tools
+#
+# For a list of all available actions, check out
+#
+#     https://docs.fastlane.tools/actions
+#
+# For a list of all available plugins, check out
+#
+#     https://docs.fastlane.tools/plugins/available-plugins
+#
+
+# Uncomment the line if you want fastlane to automatically update itself
+# update_fastlane
+
+fastlane_version "2.121.0"
+default_platform :android
+
+import("Android")
+
+before_all do |lane, options|
+    skip_docs
+    if options[:conf] == nil
+        options[:conf] = "prod"
+    end
+	readAndroidParams(options)
+end
+
+lane :pr_on_main do |options|
+    enlarge_swap_space
+    unit_test(options)
+    sonar_report(options)
+end
+
+lane :firebase_distribution do |options|
+
+    app_module = options[:app_module]
+    conf_app_id_name = app_module + "_firebase_app_id"
+    app_id = @configuration[conf_app_id_name]
+    service_credentials_file = options[:firebase_credentials]
+    product_flavor = options[:conf]  # Default to "prod" if no product_flavor is specified
+    build_type = "release"
+
+    UI.message("Distributing: #{app_module} #{product_flavor} #{build_type}")
+
+    validate_field(
+        field_name: "product_flavor",
+        field_value: product_flavor,
+        allowed_values: ["prod", "stg", "dev", "integration", "1rtDev", "1rtStg", "1rtProd"]
+    )
+    validate_field(
+        field_name: "build_type",
+        field_value: build_type,
+        allowed_values: ["release", "debug"]
+    )
+
+    executeGradle("#{app_module}:assemble#{product_flavor.capitalize}#{build_type.capitalize}")
+
+    release = firebase_app_distribution(
+        app: app_id,
+        service_credentials_file: service_credentials_file,         # Ensure you have set FIREBASE_TOKEN in your environment
+        apk_path: "./#{app_module}/build/outputs/apk/#{product_flavor}/#{build_type}/#{app_module}-#{product_flavor}-#{build_type}.apk",
+        release_notes_file: "./#{app_module}/release-notes.txt",
+        groups: "r&d, qa"
+    )
+end
+
+lane :ui_test do |options|
+    matrix_test_suite = options[:matrix_test_suite] ? options[:matrix_test_suite] : 'Smoke'
+    matrix_test_package = options[:matrix_test_package] ? options[:matrix_test_package] : ''
+    matrix_env = options[:matrix_env] ? options[:matrix_env] : '1rtStg'
+    ENV["API"] = options[:matrix_api] ? options[:matrix_api] : '26'
+    ENV["EMULATOR"] = options[:matrix_emulator] ? options[:matrix_emulator] : 'pixel_5'
+    ENV["EMULATOR_TARGET"] = options[:matrix_target] ? options[:matrix_target] : 'default'
+    matrix_app = options[:matrix_app] ? options[:matrix_app] : ''
+
+    start_emulator
+    wait_for_emulator_to_boot
+
+    if matrix_app == 'retail'
+        if matrix_test_package == ''
+            task = @configuration['task_uiTest_retail'] + ' -PtestSuite=' + matrix_test_suite + ' -Pmatrix_env=' + matrix_env
+        else
+            task = @configuration['task_uiTest_retail'] + ' -Pandroid.testInstrumentationRunnerArguments.package=com.backbase.modelbank.retailbankingapp.tests.' + matrix_test_package + ' -Pmatrix_env=' + matrix_env
+        end
+    elsif matrix_app == 'business'
+        if matrix_test_package == ''
+            task = @configuration['task_uiTest_business'] + ' -PtestSuite=' + matrix_test_suite + ' -Pmatrix_env=' + matrix_env
+        else
+            task = @configuration['task_uiTest_business'] + ' -Pandroid.testInstrumentationRunnerArguments.package=com.backbase.modelbank.businessbankingapp.tests.' + matrix_test_package + ' -Pmatrix_env=' + matrix_env
+        end
+    end
+
+    begin
+       executeGradle(task)
+    ensure
+       close_emulators
+    end
+end
+
+lane :release_retail_app do
+    unit_test
+end

@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/root"
+    android:padding="4dp"
+    android:clipToPadding="false"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <com.google.android.material.card.MaterialCardView
+        style="?materialCardViewStyle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingTop="?spacerSmall"
+            android:paddingBottom="?spacerSmall">
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/amountLabel"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:textAppearance="?textAppearanceBody2"
+                android:textColor="?colorForegroundSupport"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                tools:text="Amount" />
+
+            <com.backbase.android.design.amount.AmountTextView
+                android:id="@+id/amountValue"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:textAppearance="?textAppearanceHeadline5"
+                android:textColor="?colorForegroundSupport"
+                app:enableIsoFormat="true"
+                app:layout_constraintTop_toBottomOf="@id/amountLabel"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                tools:text="USD 100,000.00" />
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/youPayLabel"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="?spacerMedium"
+                android:textAppearance="?textAppearanceBody1Medium"
+                app:layout_constraintTop_toBottomOf="@id/amountValue"
+                app:layout_constraintStart_toStartOf="parent"
+                tools:text="You pay" />
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/youPayValue"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="?spacerMedium"
+                android:textAppearance="?textAppearanceBody1Medium"
+                android:gravity="end"
+                app:layout_constraintTop_toBottomOf="@id/amountValue"
+                app:layout_constraintEnd_toEndOf="parent"
+                tools:text="USD 15,00" />
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/transferFeeLabel"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="?spacerMedium"
+                android:textAppearance="?textAppearanceBody2Medium"
+                android:textColor="?colorForegroundSupport"
+                app:layout_constraintTop_toBottomOf="@id/youPayLabel"
+                app:layout_constraintStart_toStartOf="parent"
+                tools:text="Transfer fee" />
+
+            <com.backbase.android.design.amount.AmountTextView
+                android:id="@+id/transferFeeValue"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="?spacerMedium"
+                android:textAppearance="?textAppearanceBody1Medium"
+                android:textColor="?colorForegroundSupport"
+                android:gravity="end"
+                app:enableIsoFormat="true"
+                app:layout_constraintTop_toBottomOf="@id/youPayLabel"
+                app:layout_constraintEnd_toEndOf="parent"
+                tools:text="USD 15,00" />
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/exchangeRateLabel"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="?spacerMedium"
+                android:textAppearance="?textAppearanceSubtitle2"
+                android:textColor="?colorForegroundSupport"
+                app:layout_constraintTop_toBottomOf="@id/transferFeeLabel"
+                app:layout_constraintStart_toStartOf="parent"
+                tools:text="Exchange rate: " />
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/deliveryConditions"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="?spacerMedium"
+                android:textAppearance="?textAppearanceSubtitle2"
+                android:textColor="?colorForegroundSupport"
+                app:layout_constraintTop_toBottomOf="@id/exchangeRateLabel"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                tools:text="Delivery in 1-2 business days if received before 32:00 MST" />
+
+            <LinearLayout
+                android:id="@+id/sectionContainer"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                app:layout_constraintTop_toBottomOf="@id/deliveryConditions"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+    </com.google.android.material.card.MaterialCardView>
+
+</FrameLayout>

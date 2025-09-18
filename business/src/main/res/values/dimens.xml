@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="bb_edge_case_icon_size">48dp</dimen>
+    <dimen name="bottom_offset_payment_details">200dp</dimen>
+</resources>

@@ -1,0 +1,316 @@
+apps:
+  retail:
+    app_scheme: RetailStg1RT
+    uitest_scheme: RetailUITests
+    tests_folders:
+      - Tests/Retail
+      - Tests/RetailUITests
+    test_targets:
+      account_statements:
+        files:
+          - retail/src/main/java/com/backbase/modelbank/retailbankingapp/journey/account_statements/.*\.kt
+          - retail/src/androidTest/kotlin/com/backbase/modelbank/retailbankingapp/tests/account_statements/.*\.kt
+          - uitest-screen-common/src/main/java/com/backbase/android/uitest/screen/accounts_statements/.*\.kt
+        pods:
+          - accounts-statements\s*=.*
+      accounts_transactions:
+        files:
+          - retail/src/main/java/com/backbase/modelbank/retailbankingapp/journey/accounts_transactions/.*\.kt
+          - retail/src/androidTest/kotlin/com/backbase/modelbank/retailbankingapp/tests/accounts_transactions/.*\.kt
+          - uitest-screen-common/src/main/java/com/backbase/android/uitest/screen/account_and_transactions/.*\.kt
+        pods:
+          - accounts-transactions\s*=.*
+      app_foundation:
+        files:
+          - retail/src/main/java/com/backbase/modelbank/retailbankingapp/workspaces/.*\.kt
+          - retail/src/androidTest/kotlin/com/backbase/modelbank/retailbankingapp/tests/app_foundation/.*\.kt
+          - uitest-screen-common/src/main/java/com/backbase/android/uitest/screen/service_agreements/.*\.kt
+        pods:
+          - workspaces-journey\s*=.*
+      appointments:
+        files:
+          - retail/src/main/java/com/backbase/modelbank/retailbankingapp/journey/appointments/.*\.kt
+          - retail/src/androidTest/kotlin/com/backbase/modelbank/retailbankingapp/tests/appointments/.*\.kt
+          - uitest-screen-common/src/main/java/com/backbase/android/uitest/screen/appointments/.*\.kt
+        pods:
+          - appointments-journey\s*=.*
+      authentication:
+        files:
+          - retail/src/main/java/com/backbase/modelbank/retailbankingapp/auth/.*\.kt
+          - retail/src/androidTest/kotlin/com/backbase/modelbank/retailbankingapp/tests/authentication/.*\.kt
+          - uitest-screen-common/src/main/java/com/backbase/android/uitest/screen/identity/.*\.kt
+        pods:
+          - authentication-journey\s*=.*
+      bill_pay:
+        files:
+          - retail/src/main/java/com/backbase/modelbank/retailbankingapp/journey/billpay/.*\.kt
+          - retail/src/androidTest/kotlin/com/backbase/modelbank/retailbankingapp/tests/bill_pay/.*\.kt
+          - retail/src/androidTest/kotlin/com/backbase/modelbank/retailbankingapp/screen/billpayssoScreen/.*\.kt
+        pods:
+          - dashboard-journey\s*=.*
+      card_management:
+        files:
+          - retail/src/main/java/com/backbase/modelbank/retailbankingapp/journey/cards/.*\.kt
+          - retail/src/androidTest/kotlin/com/backbase/modelbank/retailbankingapp/tests/card_management/.*\.kt
+          - uitest-screen-common/src/main/java/com/backbase/android/uitest/screen/cards/.*\.kt
+        pods:
+          - cards-management-journey\s*=.*
+      contacts:
+        files:
+          - retail/src/main/java/com/backbase/modelbank/retailbankingapp/journey/contacts/.*\.kt
+          - retail/src/androidTest/kotlin/com/backbase/modelbank/retailbankingapp/tests/contacts/.*\.kt
+          - uitest-screen-common/src/main/java/com/backbase/android/uitest/screen/contacts_retail/.*\.kt
+        pods:
+          - contacts-manager-journey\s*=.*
+      dashboard:
+        files:
+          - retail/src/main/java/com/backbase/modelbank/retailbankingapp/journey/dashboard/.*\.kt
+          - retail/src/androidTest/kotlin/com/backbase/modelbank/retailbankingapp/tests/dashboard/.*\.kt
+          - uitest-screen-common/src/main/java/com/backbase/android/uitest/screen/dashboard/.*\.kt
+        pods:
+          - dashboard-journey\s*=.*
+      direct_deposit_switch:
+        files:
+          - retail/src/main/java/com/backbase/modelbank/retailbankingapp/journey/deposits/.*\.kt
+          - retail/src/main/java/com/backbase/modelbank/retailbankingapp/journey/depositswitch/.*\.kt
+          - retail/src/androidTest/kotlin/com/backbase/modelbank/retailbankingapp/tests/direct_deposit_switch/.*\.kt
+          - retail/src/androidTest/kotlin/com/backbase/modelbank/retailbankingapp/screen/directDepositSwitch/.*\.kt
+        pods:
+          - direct-deposit-switch-journey\s*=.*
+      family_banking:
+        files:
+          - retail/src/main/java/com/backbase/modelbank/retailbankingapp/journey/households/.*\.kt
+          - retail/src/androidTest/kotlin/com/backbase/modelbank/retailbankingapp/tests/family_banking/.*\.kt
+          - uitest-screen-common/src/main/java/com/backbase/android/uitest/screen/account_and_transactions/.*\.kt
+          - uitest-screen-common/src/main/java/com/backbase/android/uitest/screen/households/.*\.kt
+          - uitest-screen-common/src/main/java/com/backbase/android/uitest/screen/cards/.*\.kt
+          - retail/src/androidTest/kotlin/com/backbase/modelbank/retailbankingapp/screen/walkthrough/.*\.kt
+          - retail/src/androidTest/kotlin/com/backbase/modelbank/retailbankingapp/screen/terms_and_conditions/.*\.kt
+          - retail/src/androidTest/kotlin/com/backbase/modelbank/retailbankingapp/screen/aboutyou/.*\.kt
+          - retail/src/androidTest/kotlin/com/backbase/modelbank/retailbankingapp/screen/questionnaire/.*\.kt
+          - uitest-screen-common/src/main/java/com/backbase/android/uitest/screen/retail_payments/.*\.kt
+        pods:
+          - households-journey\s*=.*
+      financial_insights:
+        files:
+          - retail/src/main/java/com/backbase/modelbank/retailbankingapp/journey/insights/.*\.kt
+          - retail/src/androidTest/kotlin/com/backbase/modelbank/retailbankingapp/tests/financial_insights/.*\.kt
+          - retail/src/androidTest/kotlin/com/backbase/modelbank/retailbankingapp/screen/financial_insights/.*\.kt
+        pods:
+          - financial-insights-journey\s*=.*
+#      loan_servicing:
+#        files:
+#          - retail/src/main/java/com/backbase/modelbank/retailbankingapp/journey/dashboard/.*\.kt
+#        pods:
+#          - dashboard-journey\s*=.*
+      messages:
+        files:
+          - retail/src/main/java/com/backbase/modelbank/retailbankingapp/journey/messages/.*\.kt
+          - retail/src/androidTest/kotlin/com/backbase/modelbank/retailbankingapp/tests/messages/.*\.kt
+          - uitest-screen-common/src/main/java/com/backbase/android/uitest/screen/messages/.*\.kt
+        pods:
+          - messages-journey\s*=.*
+      notifications:
+        files:
+          - retail/src/main/java/com/backbase/modelbank/retailbankingapp/journey/notifications/.*\.kt
+          - retail/src/androidTest/kotlin/com/backbase/modelbank/retailbankingapp/tests/notifications/.*\.kt
+          - uitest-screen-common/src/main/java/com/backbase/android/uitest/screen/notifications/.*\.kt
+        pods:
+          - notifications-journey\s*=.*
+      payments:
+        files:
+          - retail/src/main/java/com/backbase/modelbank/retailbankingapp/journey/movemoney/.*\.kt
+          - retail/src/androidTest/kotlin/com/backbase/modelbank/retailbankingapp/tests/payments/.*\.kt
+          - uitest-screen-common/src/main/java/com/backbase/android/uitest/screen/retail_payments/.*\.kt
+        pods:
+          - payment-journey\s*=.*
+          - omnipayments-journey\s*=.*
+      places:
+        files:
+          - retail/src/main/java/com/backbase/modelbank/retailbankingapp/journey/places/.*\.kt
+          - retail/src/androidTest/kotlin/com/backbase/modelbank/retailbankingapp/tests/places/.*\.kt
+          - retail/src/androidTest/kotlin/com/backbase/modelbank/retailbankingapp/screen/places/PlacesMapScreen.kt/.*\.kt
+        pods:
+          - places-journey\s*=.*
+      pockets:
+        files:
+          - retail/src/main/java/com/backbase/modelbank/retailbankingapp/journey/pockets/.*\.kt
+          - retail/src/androidTest/kotlin/com/backbase/modelbank/retailbankingapp/tests/pockets/.*\.kt
+          - retail/src/androidTest/kotlin/com/backbase/modelbank/retailbankingapp/screen/pockets/.*\.kt
+        pods:
+          - pockets-journey\s*=.*
+      real_time_communication:
+        files:
+          - retail/src/main/java/com/backbase/modelbank/retailbankingapp/journey/rtc/.*\.kt
+          - retail/src/androidTest/kotlin/com/backbase/modelbank/retailbankingapp/tests/real_time_communication/.*\.kt
+          - uitest-screen-common/src/main/java/com/backbase/android/uitest/screen/rtc/.*\.kt
+        pods:
+          - rtc-journey\s*=.*
+      remote_deposit_capture:
+        files:
+          - retail/src/main/java/com/backbase/modelbank/retailbankingapp/journey/rdc/.*\.kt
+          - retail/src/androidTest/kotlin/com/backbase/modelbank/retailbankingapp/tests/remote_deposit_capture/.*\.kt
+          - uitest-screen-common/src/main/java/com/backbase/android/uitest/screen/remotedepositcapture/.*\.kt
+        pods:
+          - rdc-journey\s*=.*
+      tailored_value_proposition:
+        files:
+          - retail/src/main/java/com/backbase/modelbank/retailbankingapp/experiencemanager/.*\.kt
+          - retail/src/androidTest/kotlin/com/backbase/modelbank/retailbankingapp/tests/tailored_value_proposition/.*\.kt
+          - uitest-screen-common/src/main/java/com/backbase/android/uitest/screen/menu/.*\.kt
+          - uitest-screen-common/src/main/java/com/backbase/android/uitest/screen/dashboard/.*\.kt
+        pods:
+          - experience-manager-journey\s*=.*
+      digital_investing:
+        files:
+          - retail/src/main/java/com/backbase/modelbank/retailbankingapp/journey/digitalinvestingtrading/.*\.kt
+          - retail/src/androidTest/kotlin/com/backbase/modelbank/retailbankingapp/tests/digital_investing/.*\.kt
+          - retail/src/androidTest/kotlin/com/backbase/modelbank/retailbankingapp/screen/digitalinvestingtrading/.*\.kt
+        pods:
+          - digital-investing-journey\s*=.*
+      investing_dashboard:
+        files:
+          - retail/src/main/java/com/backbase/modelbank/retailbankingapp/journey/di_dashboard/.*\.kt
+          - retail/src/androidTest/kotlin/com/backbase/modelbank/retailbankingapp/tests/investing_dashboard/.*\.kt
+          - retail/src/androidTest/kotlin/com/backbase/modelbank/retailbankingapp/screen/investing_dashboard/.*\.kt
+        pods:
+          - di-dashboard-journey\s*=.*
+      user_self_enrollment:
+        files:
+          - retail/src/main/java/com/backbase/modelbank/retailbankingapp/journey/selfenrollment/.*\.kt
+          - retail/src/androidTest/kotlin/com/backbase/modelbank/retailbankingapp/tests/user_self_enrollment/.*\.kt
+          - uitest-screen-common/src/main/java/com/backbase/android/uitest/screen/identity/.*\.kt
+        pods:
+          - self-enrollment-journey\s*=.*
+#      user_self_service:
+#        files:
+#          - retail/src/main/java/com/backbase/modelbank/retailbankingapp/journey/dashboard/.*\.kt
+#        pods:
+#          - dashboard-journey\s*=.*
+
+  business:
+    app_scheme: BusinessStg1RT
+    uitest_scheme: BusinessUITests
+    tests_folders:
+      - Tests/Business
+      - Tests/BusinessUITests
+    test_targets:
+      account_statements:
+        files:
+          - business/src/main/java/com/backbase/modelbank/businessbankingapp/journey/account_statements/.*\.kt
+          - business/src/androidTest/kotlin/com/backbase/modelbank/businessbankingapp/tests/account_statements/.*\.kt
+          - uitest-screen-common/src/main/java/com/backbase/android/uitest/screen/accounts_statements/.*\.kt
+        pods:
+          - accounts-statements\s*=.*
+      accounts_transactions:
+        files:
+          - business/src/main/java/com/backbase/modelbank/businessbankingapp/journey/accounts_and_transactions/.*\.kt
+          - business/src/androidTest/kotlin/com/backbase/modelbank/businessbankingapp/tests/accounts_transactions/.*\.kt
+          - uitest-screen-common/src/main/java/com/backbase/android/uitest/screen/account_and_transactions/.*\.kt
+        pods:
+          - accounts-transactions\s*=.*
+      app_foundation:
+        files:
+          - business/src/main/java/com/backbase/modelbank/businessbankingapp/workspaces/.*\.kt
+          - business/src/main/java/com/backbase/modelbank/businessbankingapp/feature_filter/.*\.kt
+          - business/src/androidTest/kotlin/com/backbase/modelbank/businessbankingapp/tests/app_foundation/.*\.kt
+          - uitest-screen-common/src/main/java/com/backbase/android/uitest/screen/service_agreements/.*\.kt
+          - uitest-screen-common/src/main/java/com/backbase/android/uitest/screen/common/.*\.kt
+        pods:
+          - workspaces-journey\s*=.*
+      appointments:
+        files:
+          - business/src/main/java/com/backbase/modelbank/businessbankingapp/journey/appointments/.*\.kt
+          - business/src/androidTest/kotlin/com/backbase/modelbank/businessbankingapp/tests/appointments/.*\.kt
+          - uitest-screen-common/src/main/java/com/backbase/android/uitest/screen/appointments/.*\.kt
+        pods:
+          - appointments-journey\s*=.*
+      approvals_dashboard:
+        files:
+          - business/src/main/java/com/backbase/modelbank/businessbankingapp/journey/approvals_dashboard/.*\.kt
+          - uitest-screen-common/src/main/java/com/backbase/android/uitest/screen/approvals/ApprovalsTab.kt
+          - business/src/androidTest/kotlin/com/backbase/modelbank/businessbankingapp/tests/approvals_dashboard/.*\.kt
+        pods:
+          - approvals-dashboard-journey\s*=.*
+      authentication:
+        files:
+          - business/src/main/java/com/backbase/modelbank/businessbankingapp/auth/.*\.kt
+          - business/src/androidTest/kotlin/com/backbase/modelbank/businessbankingapp/tests/authentication/.*\.kt
+          - uitest-screen-common/src/main/java/com/backbase/android/uitest/screen/identity/.*\.kt
+        pods:
+          - authentication-journey\s*=.*
+      batches:
+        files:
+          - business/src/main/java/com/backbase/modelbank/businessbankingapp/journey/batches/.*\.kt
+          - uitest-screen-common/src/main/java/com/backbase/android/uitest/screen/batches/.*\.kt
+          - business/src/androidTest/kotlin/com/backbase/modelbank/businessbankingapp/tests/batches/manage_batch_payments/.*\.kt
+        pods:
+          - business-manage-batches-journey\s*=.*
+      card_management:
+        files:
+          - business/src/main/java/com/backbase/modelbank/businessbankingapp/journey/cards/.*\.kt
+          - business/src/androidTest/kotlin/com/backbase/modelbank/businessbankingapp/tests/card_management/.*\.kt
+          - uitest-screen-common/src/main/java/com/backbase/android/uitest/screen/cards/.*\.kt
+        pods:
+          - cards-management-journey\s*=.*
+      contacts:
+        files:
+          - business/src/main/java/com/backbase/modelbank/businessbankingapp/journey/contacts/.*\.kt
+          - business/src/androidTest/kotlin/com/backbase/modelbank/businessbankingapp/tests/contacts/.*\.kt
+          - uitest-screen-common/src/main/java/com/backbase/android/uitest/screen/contacts_business/.*\.kt
+        pods:
+          - contacts-manager-journey\s*=.*
+      dashboard:
+        files:
+          - business/src/main/java/com/backbase/modelbank/businessbankingapp/journey/dashboard/.*\.kt
+          - business/src/androidTest/kotlin/com/backbase/modelbank/businessbankingapp/tests/dashboard/.*\.kt
+          - uitest-screen-common/src/main/java/com/backbase/android/uitest/screen/dashboard/.*\.kt
+        pods:
+          - dashboard-journey\s*=.*
+      messages:
+        files:
+          - business/src/main/java/com/backbase/modelbank/businessbankingapp/journey/messages/.*\.kt
+          - business/src/androidTest/kotlin/com/backbase/modelbank/businessbankingapp/tests/messages/.*\.kt
+          - uitest-screen-common/src/main/java/com/backbase/android/uitest/screen/messages/.*\.kt
+        pods:
+          - messages-journey\s*=.*
+      notifications:
+        files:
+          - business/src/main/java/com/backbase/modelbank/businessbankingapp/journey/notifications/.*\.kt
+          - business/src/androidTest/kotlin/com/backbase/modelbank/businessbankingapp/tests/notifications/.*\.kt
+          - uitest-screen-common/src/main/java/com/backbase/android/uitest/screen/notifications/.*\.kt
+        pods:
+          - notifications-journey\s*=.*
+#      payments:
+#        files:
+#          - business/src/main/java/com/backbase/modelbank/businessbankingapp/journey/dashboard/.*\.kt
+#        pods:
+#          - accounts-statements\s*=.*
+      real_time_communication:
+        files:
+          - business/src/main/java/com/backbase/modelbank/businessbankingapp/journey/rtc/.*\.kt
+          - business/src/androidTest/kotlin/com/backbase/modelbank/businessbankingapp/tests/real_time_communication/.*\.kt
+          - uitest-screen-common/src/main/java/com/backbase/android/uitest/screen/rtc/.*\.kt
+        pods:
+          - rtc-journey\s*=.*
+      remote_deposit_capture:
+        files:
+          - business/src/main/java/com/backbase/modelbank/businessbankingapp/journey/remotedeposit/.*\.kt
+          - business/src/androidTest/kotlin/com/backbase/modelbank/businessbankingapp/tests/remote_deposit_capture/.*\.kt
+          - uitest-screen-common/src/main/java/com/backbase/android/uitest/screen/remotedepositcapture/.*\.kt
+        pods:
+          - rdh-journey\s*=.*
+      user_self_enrollment:
+        files:
+          - business/src/main/java/com/backbase/modelbank/businessbankingapp/journey/userprofile/.*\.kt
+          - business/src/androidTest/kotlin/com/backbase/modelbank/businessbankingapp/tests/user_self_enrollment/.*\.kt
+          - uitest-screen-common/src/main/java/com/backbase/android/uitest/screen/userprofile/.*\.kt
+          - uitest-screen-common/src/main/java/com/backbase/android/uitest/screen/identity/.*\.kt
+        pods:
+          - user-profile-journey\s*=.*
+#      SanityTests:
+#        files:
+#          - AppCommon/.*\.swift
+#          - Business/.*\.swift
+#        pods:
+#          - .*

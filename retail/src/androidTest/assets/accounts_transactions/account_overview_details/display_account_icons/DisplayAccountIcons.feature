@@ -1,0 +1,30 @@
+Feature: Account Overview & Details
+  Background:
+    Given the testing environment is set up
+    And the available environments are:
+      | Environment  | Prefix          | Default Password |
+      | mb-stg      | ref-mb-stg-      | Pass1234        |
+      | mb-stable   | ref-mb-stable-   | Pass1234        |
+    And the following test user is available:
+      | Persona                          | Full Name               | Username        |
+      | Super Persona                    | Paolo Doe              | paolo     |
+    And user navigates to the login screen
+    And the login form is displayed with fields "Username" and "Password"
+    When the user enters "ref-mb-stable-paolo" into the "Username" field
+    And the user enters "Pass1234" into the "Password" field
+    And the user clicks the "Log In" button
+    Then the user should be logged in successfully
+    And the user is redirected to the "Dashboard" screen
+    And dashboard elements are displayed such as accounts tile, latest transactions tile, bottom and header navigation bars etc.
+
+  Scenario: Display Account Icons
+    When the user taps on the "Accounts" button in the bottom navigation bar
+    And the user taps on the first account from the list
+    Then the "Account Overview" screen is displayed
+
+    When the user taps on the "Details" button from the Quick Action Buttons
+    Then the "Account Details" screen is displayed
+
+    When the user is on the Account details screen
+    Then the selected account icon is displayed on the account details screen
+    And the other account details for the selected account such as account number, account amount etc

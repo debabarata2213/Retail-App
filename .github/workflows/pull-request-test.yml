@@ -1,0 +1,127 @@
+name: "Test PR"
+
+on:
+  pull_request:
+    types: [ opened, edited, synchronize, ready_for_review ]
+    branches:
+      - main
+      - release/*
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  APP_SIGN_KEYSTORE_PATH: /tmp/keystore
+  CACHE_BUNDLER: ~/.bundler
+  branch: ${{ github.head_ref }}
+  matrix_env: 1rtSTG
+
+jobs:
+  detect-changes:
+    runs-on: ubuntu-latest
+    if: github.event.pull_request.draft == false
+    timeout-minutes: 10
+    outputs:
+      targets: ${{ steps.detect_changes.outputs.targets }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install Dependencies
+        run: npm install js-yaml @actions/core @actions/github
+
+      - name: Run Change Detection Script
+        id: detect_changes
+        run: node .github/scripts/detect_changes_from_diffs.cjs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  test:
+    needs: detect-changes
+    runs-on: ubuntu-latest
+    timeout-minutes: 200
+    if: ${{ needs.detect-changes.outputs.targets != '[]' }}
+    strategy:
+      matrix:
+        target: ${{ fromJson(needs.detect-changes.outputs.targets) }}
+      fail-fast: false
+      max-parallel: 4
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Enlarge swap space
+        uses: ./.github/actions/enlarge-swap-space
+
+      - name: Setup environment
+        uses: ./.github/actions/setup-environment
+        with:
+          secret_keystore: ${{ secrets.KEYSTORE }}
+          google_maps_api_key: ${{ secrets.GOOGLE_MAPS_API_KEY }}
+          identity_mailosaur_api_key: ${{ secrets.IDENTITY_MAILOSAUR_API_KEY }}
+          repo_username: ${{ secrets.BAAS_BB_ARTIFACTORY_ANDROID_USERNAME }}
+          repo_password: ${{ secrets.BAAS_BB_ARTIFACTORY_ANDROID_PASSWORD }}
+
+      - name: Gradle cache
+        uses: gradle/gradle-build-action@v2
+
+      - name: Replace values in retailSauce.yml
+        if: ${{ matrix.target.app == 'retail' }}
+        run: |
+          sed -i "s/\\\${PACKAGENAME}/${{ matrix.target.test_target }}/g" .sauce/retailSauce.yml
+          sed -i "s/\\\${ENV}/1rtStg/g" .sauce/retailSauce.yml
+
+      - name: Replace values in businessSauce.yml
+        if: ${{ matrix.target.app == 'business' }}
+        run: |
+          sed -i "s/\\\${PACKAGENAME}/${{ matrix.target.test_target }}/g" .sauce/businessSauce.yml
+          sed -i "s/\\\${ENV}/1rtStg/g" .sauce/businessSauce.yml
+
+      - name: Run UI Tests on Sauce for Retail
+        if: ${{ matrix.target.app == 'retail' }}
+        uses: ./.github/actions/ui-test-sauce-retail
+        with:
+          sauce_username: ${{ secrets.SAUCE_USERNAME }}
+          sauce_access_key: ${{ secrets.SAUCE_ACCESS_KEY }}
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          test_package: ${{ matrix.target.test_target }}
+          matrix_env: 1rtStg
+          app_sign_key_alias: ${{ secrets.APP_SIGN_KEY_ALIAS }}
+          app_sign_key_password: ${{ secrets.APP_SIGN_KEY_PASSWORD }}
+          app_sign_store_password: ${{ secrets.APP_SIGN_STORE_PASSWORD }}
+          github_run_id: ${{ github.run_id }}
+          baas_bb_artifactory_android_username: ${{ secrets.BAAS_BB_ARTIFACTORY_ANDROID_USERNAME }}
+          baas_bb_artifactory_android_password: ${{ secrets.BAAS_BB_ARTIFACTORY_ANDROID_PASSWORD }}
+          cache_bundler: ~/.bundler
+          branch: ${{ github.head_ref }}
+
+      - name: Run UI Tests on Sauce for Business
+        if: ${{ matrix.target.app == 'business' }}
+        uses: ./.github/actions/ui-test-sauce-business
+        with:
+          sauce_username: ${{ secrets.SAUCE_USERNAME }}
+          sauce_access_key: ${{ secrets.SAUCE_ACCESS_KEY }}
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          test_package: ${{ matrix.target.test_target }}
+          matrix_env: 1rtStg
+          app_sign_key_alias: ${{ secrets.APP_SIGN_KEY_ALIAS }}
+          app_sign_key_password: ${{ secrets.APP_SIGN_KEY_PASSWORD }}
+          app_sign_store_password: ${{ secrets.APP_SIGN_STORE_PASSWORD }}
+          github_run_id: ${{ github.run_id }}
+          baas_bb_artifactory_android_username: ${{ secrets.BAAS_BB_ARTIFACTORY_ANDROID_USERNAME }}
+          baas_bb_artifactory_android_password: ${{ secrets.BAAS_BB_ARTIFACTORY_ANDROID_PASSWORD }}
+          cache_bundler: ~/.bundler
+          branch: ${{ github.head_ref }}
+
+      - name: Upload JUnit test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: junit-results-${{ matrix.target.app }}-${{ matrix.target.test_target }}
+          path: ${{ matrix.target.app }}/build/reports/androidTests/connected/debug/flavors/1rtStg
+

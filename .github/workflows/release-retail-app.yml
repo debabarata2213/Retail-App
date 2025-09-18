@@ -1,0 +1,51 @@
+name: "Release retail app"
+
+
+#   IMPORTANT TO KNOW
+#
+# - This workflow can be triggered manually to release retail app.
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version number to release'
+        required: true  # No default value provided
+      branch:
+        description: 'Branch to run unit tests on'
+        required: true  # No default value provided
+
+env:
+  APP_SIGN_KEYSTORE_PATH: /tmp/keystore
+  CACHE_BUNDLER: ~/.bundler
+
+jobs:
+  build:
+    name: "main"
+    runs-on: macos-13
+
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.inputs.branch }}  # Checkout specified branch
+      - name: Setup tools
+        uses: ./.github/actions/setup-environment
+        with:
+          secret_keystore: ${{ secrets.KEYSTORE }}
+      - name: Build app and run unit tests
+        uses: ./.github/actions/fastlane
+        with:
+          lane_name: "release_retail_app"
+          lane_options: '{ "conf": "develop" }'
+          appcenter_api_token: ${{ secrets.APPCENTER_API_TOKEN }}
+          appcenter_owner_name: ${{ secrets.APPCENTER_OWNER_NAME }}
+          app_sign_key_alias: ${{ secrets.APP_SIGN_KEY_ALIAS }}
+          app_sign_key_password: ${{ secrets.APP_SIGN_KEY_PASSWORD }}
+          app_sign_store_password: ${{ secrets.APP_SIGN_STORE_PASSWORD }}
+          github_run_id: ${{ env.GITHUB_RUN_ID }}
+          baas_bb_artifactory_android_username: ${{ secrets.BAAS_BB_ARTIFACTORY_ANDROID_USERNAME }}
+          baas_bb_artifactory_android_password: ${{ secrets.BAAS_BB_ARTIFACTORY_ANDROID_PASSWORD }}
+          cache_bundler: ${{ env.CACHE_BUNDLER }}

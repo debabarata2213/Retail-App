@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/retail_more_menu_journey_graph"
+    app:startDestination="@id/retailMoreMenuJourney">
+
+    <fragment
+        android:id="@+id/retailMoreMenuJourney"
+        android:name="com.backbase.android.retail.journey.more.MoreJourney"
+        android:label="Retail More Menu Journey">
+
+        <action
+            android:id="@+id/action_retailMoreJourney_to_remote_deposit_capture_journey"
+            app:destination="@id/remoteDepositCaptureJourney" />
+
+        <action
+            android:id="@+id/action_retailMoreJourney_to_remote_deposit_history_journey"
+            app:destination="@id/remoteDepositHistoryJourney" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/remoteDepositCaptureJourney"
+        android:name="com.backbase.android.retail.journey.rdc.RdcJourney"
+        android:label="Remote Deposit Capture Journey" />
+
+    <fragment
+        android:id="@+id/remoteDepositHistoryJourney"
+        android:name="com.backbase.android.retail.journey.rdh.RemoteDepositHistoryJourney"
+        android:label="Remote Deposit History Journey" />
+</navigation>

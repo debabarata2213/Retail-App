@@ -1,0 +1,34 @@
+apiVersion: v1alpha
+kind: espresso
+sauce:
+  region: eu-central-1
+  concurrency: 10
+  retries: 2
+  metadata:
+    tags:
+      - Flow Tests
+espresso:
+  app: business/build/outputs/apk/${ENV}/debug/business-${ENV}-debug.apk
+  testApp: business/build/outputs/apk/androidTest/${ENV}/debug/business-${ENV}-debug-androidTest.apk
+suites:
+  - name: "Business Banking App (Model bank) - ${PACKAGENAME}"
+    appSettings:
+      audioCapture: false
+      instrumentation:
+        networkCapture: false
+
+    testOptions:
+      clearPackageData: true
+      useTestOrchestrator: true
+      package: com.backbase.modelbank.businessbankingapp.tests.${PACKAGENAME}
+    devices:
+      - name: ".*"
+        platformVersion: "13"
+
+# Controls what artifacts to fetch when the suite on Sauce Cloud has finished.
+artifacts:
+  download:
+    when: always
+    match:
+      - junit.xml
+    directory: business/build/reports/androidTests/connected/debug/flavors/${ENV}

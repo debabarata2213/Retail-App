@@ -1,0 +1,122 @@
+name: "Verify PR on develop branch"
+
+#
+#   IMPORTANT TO KNOW
+#
+# - This workflow runs on any branch that creates a pull request to `develop`.
+# - It runs in a few conditions:
+#     1. When a Pull Request is first opened;
+#     2. Whenever new changes are pushed to an existing Pull Request.
+#
+
+on:
+  pull_request:
+    types: [ opened, synchronize ]
+    branches:
+      - main
+      - 'release/**'
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+  
+env:
+  APP_SIGN_KEYSTORE_PATH: /tmp/keystore
+  CACHE_BUNDLER: ~/.bundler
+
+jobs:
+  detect-changes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      validation_targets: ${{ steps.detect_changes.outputs.validation_targets }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - id: detect_changes
+        name: Detect folder changes
+        run: |
+          set -x
+          
+          BASE_BRANCH=${{ github.event.pull_request.base.ref }}
+          HEAD_BRANCH=${{ github.event.pull_request.head.ref }}
+          
+          echo "Base branch: $BASE_BRANCH"
+          echo "Head branch: $HEAD_BRANCH"
+          
+          git fetch origin $BASE_BRANCH
+          git fetch origin $HEAD_BRANCH
+          
+          # Detect changes in Business folders
+          CHANGED_BUSINESS=$(git diff --name-only origin/$BASE_BRANCH origin/$HEAD_BRANCH | grep -E '^business/' || true)
+          echo "changes in business folder = $CHANGED_BUSINESS"
+          
+          # Detect changes in Retail folders
+          CHANGED_RETAIL=$(git diff --name-only origin/$BASE_BRANCH origin/$HEAD_BRANCH | grep -E '^retail/' || true)
+          echo "changes in retail folder = $CHANGED_RETAIL"
+          
+          # Detect changes in Shared folders
+          CHANGED_APP_COMMON=$(git diff --name-only origin/$BASE_BRANCH origin/$HEAD_BRANCH | grep -E '^app-common/|^uitest-screen-common/' || true)
+          echo "changes in shared folder = $CHANGED_APP_COMMON"
+          
+          COMMON_MODULE="app-common"
+          RETAIL_MODULE="retail"
+          BUSINESS_MODULE="business"
+          
+          # Initialize the output variable
+          VALIDATION_TARGETS="[]"
+          
+          # Set output based on changes
+          if [ -n "$CHANGED_APP_COMMON" ] || { [ -n "$CHANGED_BUSINESS" ] && [ -n "$CHANGED_RETAIL" ]; } || { [ -z "$CHANGED_BUSINESS" ] && [ -z "$CHANGED_RETAIL" ] && [ -z "$CHANGED_APP_COMMON" ]; }; then
+            # If app-common changed, or both business and retail changed, or nothing changed (default), run both business and retail validations
+            VALIDATION_TARGETS="[\"$COMMON_MODULE\", \"$BUSINESS_MODULE\", \"$RETAIL_MODULE\"]"
+          elif [ -n "$CHANGED_BUSINESS" ]; then
+            # If only business changed
+            VALIDATION_TARGETS="[\"$BUSINESS_MODULE\"]"
+          elif [ -n "$CHANGED_RETAIL" ]; then
+            # If only retail changed
+            VALIDATION_TARGETS="[\"$RETAIL_MODULE\"]"
+          fi
+          
+          echo "Selected targets based on changes: $VALIDATION_TARGETS"
+          # Output the validation targets as a JSON array
+          echo "validation_targets=$VALIDATION_TARGETS" >> $GITHUB_OUTPUT
+
+  build:
+    needs: detect-changes
+    name: "main"
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      matrix:
+        scheme: ${{ fromJson(needs.detect-changes.outputs.validation_targets) }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup tools
+        uses: ./.github/actions/setup-environment
+        with:
+          secret_keystore: ${{ secrets.KEYSTORE }}
+          google_maps_api_key: ${{ secrets.GOOGLE_MAPS_API_KEY }}
+          identity_mailosaur_api_key: ${{ secrets.IDENTITY_MAILOSAUR_API_KEY }}
+          repo_username: ${{ secrets.BAAS_BB_ARTIFACTORY_ANDROID_USERNAME }}
+          repo_password: ${{ secrets.BAAS_BB_ARTIFACTORY_ANDROID_PASSWORD }}
+
+      - name: Build app and run unit tests
+        uses: ./.github/actions/fastlane
+        with:
+          lane_name: "pr_on_main"
+          lane_options: '{ "conf": "develop", "app_module": "${{ matrix.scheme }}" }'
+          app_sign_key_alias: ${{ secrets.APP_SIGN_KEY_ALIAS }}
+          app_sign_key_password: ${{ secrets.APP_SIGN_KEY_PASSWORD }}
+          app_sign_store_password: ${{ secrets.APP_SIGN_STORE_PASSWORD }}
+          github_run_id: ${{ env.GITHUB_RUN_ID }}
+          baas_bb_artifactory_android_username: ${{ secrets.BAAS_BB_ARTIFACTORY_ANDROID_USERNAME }}
+          baas_bb_artifactory_android_password: ${{ secrets.BAAS_BB_ARTIFACTORY_ANDROID_PASSWORD }}
+          app_version_code: ${{ github.run_number }}
+          cache_bundler: ${{ env.CACHE_BUNDLER }}
+        env:
+          GIT_BRANCH: ${{ github.head_ref }}
+          PULL_REQUEST_ID: ${{ github.event.number }}
+          GIT_BRANCH_DEST: ${{ github.base_ref }}
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}

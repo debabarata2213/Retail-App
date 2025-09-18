@@ -1,0 +1,555 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/navigation_retail"
+    app:startDestination="@id/splashScreen">
+
+    <fragment
+        android:id="@+id/splashScreen"
+        android:name="com.backbase.android.app.splash.SplashScreen"
+        android:label="Splash screen"
+
+        tools:layout="@layout/fragment_splash">
+
+        <action
+            android:id="@+id/action_splashScreen_to_authentication"
+            app:destination="@id/authenticationJourney"
+            app:enterAnim="@anim/transition_fade_in"
+            app:exitAnim="@anim/transition_fade_out"
+            app:popUpTo="@id/splashScreen"
+            app:popUpToInclusive="true" />
+
+        <action
+            android:id="@+id/action_splashScreen_to_appUpdater"
+            app:destination="@id/appUpdaterJourney"
+            app:enterAnim="@anim/transition_fade_in"
+            app:exitAnim="@anim/transition_fade_out"
+            app:popUpTo="@id/splashScreen"
+            app:popUpToInclusive="true" />
+
+    </fragment>
+
+    <fragment
+        android:id="@+id/authenticationJourney"
+        android:name="com.backbase.android.identity.journey.authentication.AuthenticationJourney"
+        android:label="Authentication Journey">
+
+        <action
+            android:id="@+id/action_authenticationJourneyFragment_to_workspaceSelector"
+            app:destination="@id/workspaces_selector"
+            app:enterAnim="@anim/transition_slide_and_fade_in"
+            app:exitAnim="@anim/transition_fade_out"
+            app:popEnterAnim="@anim/transition_fade_in"
+            app:popExitAnim="@anim/transition_slide_and_fade_out"
+            app:popUpTo="@id/navigation_retail"
+            app:popUpToInclusive="true" />
+
+    </fragment>
+
+    <fragment
+        android:id="@+id/selfEnrollmentJourney"
+        android:name="com.backbase.android.identity.journey.self_enrollment.screens.SelfEnrollmentJourney"
+        android:label="Self Enrollment Journey">
+
+        <action
+            android:id="@+id/action_selfEnrollment_to_authentication"
+            app:destination="@id/authenticationJourney"
+            app:enterAnim="@anim/transition_slide_and_fade_in"
+            app:exitAnim="@anim/transition_fade_out"
+            app:popUpTo="@id/navigation_retail"
+            app:popUpToInclusive="true" />
+
+    </fragment>
+
+    <fragment
+        android:id="@+id/appUpdaterJourney"
+        android:name="com.backbase.android.updater.AppUpdaterJourney"
+        android:label="App Updater Journey">
+
+        <action
+            android:id="@+id/action_appUpdater_to_authenticationJourney"
+            app:destination="@id/authenticationJourney"
+            app:popUpTo="@+id/appUpdaterJourney"
+            app:popUpToInclusive="true" />
+
+    </fragment>
+
+    <fragment
+        android:id="@+id/workspaces_selector"
+        android:name="com.backbase.android.business.journey.workspaces.view.WorkspaceSelectorFragment"
+        android:label="@string/usApp.workspaces.label.workspaceSelector"
+        tools:layout="@layout/fragment_workspace_selector">
+
+        <action
+            android:id="@+id/action_workspaceSelectorJourney_to_dashboardScreen"
+            app:destination="@id/navigation_dashboard_tab"
+            app:enterAnim="@anim/transition_slide_and_fade_in"
+            app:exitAnim="@anim/transition_fade_out"
+            app:popEnterAnim="@anim/transition_fade_in"
+            app:popExitAnim="@anim/transition_slide_and_fade_out"
+            app:popUpTo="@id/navigation_retail"
+            app:popUpToInclusive="true" />
+
+        <argument
+            android:name="configurationName"
+            android:defaultValue="Default_Workspace_Selector_WorkspaceSelectorScreenConfiguration_Config"
+            app:argType="string" />
+
+        <action
+            android:id="@+id/action_workspaceSelectorJourney_to_authenticationJourney"
+            app:destination="@id/authenticationJourney"
+            app:enterAnim="@anim/transition_fade_in"
+            app:exitAnim="@anim/transition_slide_and_fade_out"
+            app:popUpTo="@id/navigation_retail"
+            app:popUpToInclusive="true" />
+
+        <action
+            android:id="@+id/action_workspaceSelectorJourney_to_experience_manager_journey"
+            app:destination="@id/experience_manager_journey"
+            app:enterAnim="@anim/transition_slide_and_fade_in"
+            app:exitAnim="@anim/transition_fade_out"
+            app:popEnterAnim="@anim/transition_fade_in"
+            app:popExitAnim="@anim/transition_slide_and_fade_out"
+            app:popUpTo="@id/navigation_retail"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/experience_manager_journey"
+        android:name="com.backbase.android.retail.journey.experience_manager.ExperienceManagerJourney"
+        tools:layout="@layout/experience_manager_journey">
+        <action
+            android:id="@+id/action_experienceManagerJourney_to_transition_animation_screen"
+            app:destination="@id/transition_animation_screen"
+            app:enterAnim="@anim/transition_slide_and_fade_in"
+            app:exitAnim="@anim/transition_fade_out"
+            app:popEnterAnim="@anim/transition_fade_in"
+            app:popExitAnim="@anim/transition_slide_and_fade_out"
+            app:popUpTo="@id/navigation_retail"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/transition_animation_screen"
+        android:name="com.backbase.modelbank.retailbankingapp.transition_animation.TransitionAnimationFragment"
+        >
+        <action
+            android:id="@+id/transition_animation_screen_home_tab"
+            app:destination="@id/homeScreen"
+            app:enterAnim="@anim/transition_slide_and_fade_in"
+            app:exitAnim="@anim/transition_fade_out"
+            app:popEnterAnim="@anim/transition_fade_in"
+            app:popExitAnim="@anim/transition_slide_and_fade_out"
+            app:popUpTo="@id/navigation_retail"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <dialog
+        android:id="@+id/workspaces_switcher"
+        android:name="com.backbase.android.business.journey.workspaces.view.WorkspaceSwitcherBottomSheet"
+        android:label="@string/usApp.workspaces.switcher.screenLabel">
+
+        <argument
+            android:name="configurationName"
+            android:defaultValue="Default_Workspace_Switcher_WorkspaceSwitcherScreenConfiguration_Config"
+            app:argType="string" />
+
+        <action
+            android:id="@+id/action_workspaceSwitcher_to_experience_manager_journey"
+            app:destination="@id/experience_manager_journey"
+            app:enterAnim="@anim/transition_slide_and_fade_in"
+            app:exitAnim="@anim/transition_fade_out"
+            app:popEnterAnim="@anim/transition_fade_in"
+            app:popExitAnim="@anim/transition_slide_and_fade_out"
+            app:popUpTo="@id/retailHomeTab"
+            app:popUpToInclusive="true" />
+    </dialog>
+
+    <fragment
+        android:id="@+id/localeSelectorJourney"
+        android:name="com.backbase.android.retail.journey.locale_selector.LocaleSelectorJourney">
+
+        <action
+            android:id="@+id/action_localeSelector_selfEnrollment"
+            app:destination="@id/selfEnrollmentJourney"
+            app:enterAnim="@anim/transition_fade_in"
+            app:exitAnim="@anim/transition_fade_out"
+            app:popUpTo="@id/navigation_retail"
+            app:popUpToInclusive="true" />
+
+        <action
+            android:id="@+id/action_localeSelector_to_authentication"
+            app:destination="@id/authenticationJourney"
+            app:enterAnim="@anim/transition_fade_in"
+            app:exitAnim="@anim/transition_fade_out"
+            app:popUpTo="@id/navigation_retail"
+            app:popUpToInclusive="true" />
+
+    </fragment>
+
+    <fragment
+        android:id="@+id/homeScreen"
+        android:name="com.backbase.modelbank.retailbankingapp.HomeFragment" />
+    <fragment
+        android:id="@+id/paymentJourney"
+        android:name="com.backbase.android.retail.journey.payments.PaymentJourney"
+        android:label="Payment Journey" />
+
+    <fragment
+        android:id="@+id/billPaySsoJourney"
+        android:name="com.backbase.android.retail.journey.billPaySso.BillPayIntegratorSsoJourney"
+        android:label="BillPaySsoJourney" />
+
+    <fragment
+        android:id="@+id/depositsMoreJourney"
+        android:name="com.backbase.android.retail.journey.more.MoreJourney" />
+
+    <fragment
+        android:id="@+id/rdcJourney"
+        android:name="com.backbase.android.retail.journey.rdc.RdcJourney"
+        android:label="RDC Journey" />
+
+    <fragment
+        android:id="@+id/rdhJourney"
+        android:name="com.backbase.android.retail.journey.rdh.RemoteDepositHistoryJourney"
+        android:label="Remote Deposit History Journey" />
+
+    <fragment
+        android:id="@+id/appointmentsJourney"
+        android:name="com.backbase.android.retail.journey.appointments.AppointmentsJourney"
+        android:label="Appointments Journey" />
+
+    <fragment
+        android:id="@+id/placesJourney"
+        android:name="com.backbase.android.retail.journey.places.PlacesJourney"
+        android:label="Places Journey" />
+
+    <fragment
+        android:id="@+id/rtcJourney"
+        android:name="com.backbase.android.retail.journey.rtc.RTCJourney"
+        android:label="RTC Journey" />
+
+    <fragment
+        android:id="@+id/creditScoreJourney"
+        android:name="com.backbase.android.retail.journey.credit_score.CreditScoreJourney"
+        android:label="Credit Score Journey" />
+
+    <fragment
+        android:id="@+id/notificationsJourney"
+        android:name="com.backbase.engagementchannels.notifications.NotificationsJourney"
+        android:label="Notifications Journey" />
+
+    <fragment
+        android:id="@+id/messagesJourney"
+        android:name="com.backbase.engagementchannels.messages.MessagesJourney"
+        android:label="Messages Journey" />
+
+    <fragment
+        android:id="@+id/digitalInvestingTradingJourney"
+        android:name="com.backbase.android.wealth.journey.digitalinvesting.DigitalInvestingJourney"
+        android:label="Digital Investing Trading Journey"/>
+
+    <fragment
+        android:id="@+id/diDashboardJourney"
+        android:name="com.backbase.android.wealth.journey.diDashboard.DiDashboardJourney"
+        android:label="Digital Investing Trading Journey"/>
+
+    <fragment
+        android:id="@+id/bannerOverlays"
+        android:name="com.backbase.engagementchannels.banners.overlays.ui.OverlaysScreen"
+        tools:layout="@layout/overlays_screen" />
+
+    <fragment
+        android:id="@+id/directDepositSwitchJourney"
+        android:name="com.backbase.android.retail.journey.directdepositswitch.DirectDepositSwitchJourney"
+        android:label="Direct Deposit Switch Journey"/>
+
+    <dialog
+        android:id="@+id/familyTransferOptionsDialog"
+        android:name="com.backbase.modelbank.retailbankingapp.journey.movemoney.family.TransferOptionsBottomSheetDialog"
+        android:label="Transfer options bottom sheet dialog"/>
+
+    <action
+        android:id="@+id/action_global_localeSelector"
+        app:destination="@id/localeSelectorJourney"
+        app:enterAnim="@anim/transition_fade_in"
+        app:exitAnim="@anim/transition_fade_out"
+        app:popEnterAnim="@anim/transition_fade_in"
+        app:popExitAnim="@anim/transition_fade_out"
+        app:popUpTo="@id/navigation_retail"
+        app:popUpToInclusive="true" />
+
+    <action
+        android:id="@+id/action_global_authenticationJourney"
+        app:destination="@id/authenticationJourney"
+        app:enterAnim="@anim/transition_fade_in"
+        app:exitAnim="@anim/transition_fade_out"
+        app:popEnterAnim="@anim/transition_fade_in"
+        app:popExitAnim="@anim/transition_fade_out"
+        app:popUpTo="@id/navigation_retail"
+        app:popUpToInclusive="true" />
+
+    <action
+        android:id="@+id/action_global_authenticationJourney_withPopBack"
+        app:destination="@id/authenticationJourney"
+        app:enterAnim="@anim/transition_fade_in"
+        app:exitAnim="@anim/transition_fade_out"
+        app:popEnterAnim="@anim/transition_fade_in"
+        app:popExitAnim="@anim/transition_fade_out" />
+
+    <action
+        android:id="@+id/action_global_to_workspaceSwitcherJourney"
+        app:destination="@id/workspaces_switcher" />
+
+    <action
+        android:id="@+id/action_mainScreen_to_paymentsJourney"
+        app:destination="@id/paymentJourney"
+        app:enterAnim="@anim/transition_slide_and_fade_in"
+        app:exitAnim="@anim/transition_fade_out"
+        app:popEnterAnim="@anim/transition_fade_in"
+        app:popExitAnim="@anim/transition_slide_and_fade_out" />
+
+    <action
+        android:id="@+id/action_mainScreen_to_upcomingPaymentsJourney"
+        app:destination="@id/navigation_scheduled_payments_tab"
+        app:enterAnim="@anim/transition_slide_and_fade_in"
+        app:exitAnim="@anim/transition_fade_out"
+        app:popEnterAnim="@anim/transition_fade_in"
+        app:popExitAnim="@anim/transition_slide_and_fade_out" />
+
+    <action
+        android:id="@+id/action_mainScreen_to_billPaySsoJourney"
+        app:destination="@id/billPaySsoJourney"
+        app:enterAnim="@anim/transition_slide_and_fade_in"
+        app:exitAnim="@anim/transition_fade_out"
+        app:popEnterAnim="@anim/transition_fade_in"
+        app:popExitAnim="@anim/transition_slide_and_fade_out" />
+
+    <action
+        android:id="@+id/action_global_to_depositsMenu"
+        app:destination="@id/depositsMoreJourney"
+        app:enterAnim="@anim/transition_slide_and_fade_in"
+        app:exitAnim="@anim/transition_fade_out"
+        app:popEnterAnim="@anim/transition_fade_in"
+        app:popExitAnim="@anim/transition_slide_and_fade_out" />
+
+    <action
+        android:id="@+id/action_global_to_depositCheck"
+        app:destination="@id/rdcJourney"
+        app:enterAnim="@anim/transition_slide_and_fade_in"
+        app:exitAnim="@anim/transition_fade_out"
+        app:popEnterAnim="@anim/transition_fade_in"
+        app:popExitAnim="@anim/transition_slide_and_fade_out" />
+
+    <action
+        android:id="@+id/action_global_to_depositHistory"
+        app:destination="@id/rdhJourney"
+        app:enterAnim="@anim/transition_slide_and_fade_in"
+        app:exitAnim="@anim/transition_fade_out"
+        app:popEnterAnim="@anim/transition_fade_in"
+        app:popExitAnim="@anim/transition_slide_and_fade_out" />
+
+    <action
+        android:id="@+id/action_global_paymentJourney_pay"
+        app:destination="@id/paymentJourney"
+        app:enterAnim="@anim/transition_slide_and_fade_in"
+        app:exitAnim="@anim/transition_fade_out"
+        app:popEnterAnim="@anim/transition_fade_in"
+        app:popExitAnim="@anim/transition_slide_and_fade_out" />
+
+    <action
+        android:id="@+id/action_global_paymentJourney_cashAdvance"
+        app:destination="@id/paymentJourney"
+        app:enterAnim="@anim/transition_slide_and_fade_in"
+        app:exitAnim="@anim/transition_fade_out"
+        app:popEnterAnim="@anim/transition_fade_in"
+        app:popExitAnim="@anim/transition_slide_and_fade_out" />
+
+    <action
+        android:id="@+id/action_global_paymentJourney_transfer"
+        app:destination="@id/paymentJourney"
+        app:enterAnim="@anim/transition_slide_and_fade_in"
+        app:exitAnim="@anim/transition_fade_out"
+        app:popEnterAnim="@anim/transition_fade_in"
+        app:popExitAnim="@anim/transition_slide_and_fade_out" />
+
+    <action
+        android:id="@+id/action_global_paymentJourney_payLoan"
+        app:destination="@id/paymentJourney"
+        app:enterAnim="@anim/transition_slide_and_fade_in"
+        app:exitAnim="@anim/transition_fade_out"
+        app:popEnterAnim="@anim/transition_fade_in"
+        app:popExitAnim="@anim/transition_slide_and_fade_out" />
+
+    <action
+        android:id="@+id/action_global_paymentJourney_payLoanAdvance"
+        app:destination="@id/paymentJourney"
+        app:enterAnim="@anim/transition_slide_and_fade_in"
+        app:exitAnim="@anim/transition_fade_out"
+        app:popEnterAnim="@anim/transition_fade_in"
+        app:popExitAnim="@anim/transition_slide_and_fade_out" />
+
+    <action
+        android:id="@+id/action_global_to_appointmentsJourney"
+        app:destination="@id/appointmentsJourney"
+        app:enterAnim="@anim/transition_slide_and_fade_in"
+        app:exitAnim="@anim/transition_fade_out"
+        app:popEnterAnim="@anim/transition_fade_in"
+        app:popExitAnim="@anim/transition_slide_and_fade_out" />
+
+    <action
+        android:id="@+id/action_global_to_placesJourney"
+        app:destination="@id/placesJourney"
+        app:enterAnim="@anim/transition_slide_and_fade_in"
+        app:exitAnim="@anim/transition_fade_out"
+        app:popEnterAnim="@anim/transition_fade_in"
+        app:popExitAnim="@anim/transition_slide_and_fade_out" />
+
+    <action
+        android:id="@+id/action_global_to_rtcJourney"
+        app:destination="@id/rtcJourney"
+        app:enterAnim="@anim/transition_slide_and_fade_in"
+        app:exitAnim="@anim/transition_fade_out"
+        app:popEnterAnim="@anim/transition_fade_in"
+        app:popExitAnim="@anim/transition_slide_and_fade_out" />
+
+    <action
+        android:id="@+id/action_global_to_profileHeaderMoreJourney"
+        app:destination="@id/navigation_profile_header"
+        app:enterAnim="@anim/transition_slide_and_fade_in"
+        app:exitAnim="@anim/transition_fade_out"
+        app:popEnterAnim="@anim/transition_fade_in"
+        app:popExitAnim="@anim/transition_slide_and_fade_out" />
+
+    <action
+        android:id="@+id/action_to_accountsAndTransactionsJourney"
+        app:destination="@id/navigation_accounts" />
+
+    <action
+        android:id="@+id/action_to_accountsAndStatementsJourney"
+        app:destination="@id/navigation_statements" />
+
+    <action
+        android:id="@+id/action_to_direct_deposit_switch"
+        app:destination="@id/directDepositSwitchJourney"
+        app:enterAnim="@anim/transition_slide_and_fade_in"
+        app:exitAnim="@anim/transition_fade_out"
+        app:popEnterAnim="@anim/transition_fade_in"
+        app:popExitAnim="@anim/transition_slide_and_fade_out" />
+
+    <action
+        android:id="@+id/action_to_pocketsJourney"
+        app:destination="@id/navigation_pockets"
+        app:enterAnim="@anim/transition_slide_and_fade_in"
+        app:exitAnim="@anim/transition_fade_out"
+        app:popEnterAnim="@anim/transition_fade_in"
+        app:popExitAnim="@anim/transition_slide_and_fade_out" />
+
+    <action
+        android:id="@+id/action_to_financialInsightsJourney"
+        app:destination="@id/navigation_insights"
+        app:enterAnim="@anim/transition_slide_and_fade_in"
+        app:exitAnim="@anim/transition_fade_out"
+        app:popEnterAnim="@anim/transition_fade_in"
+        app:popExitAnim="@anim/transition_slide_and_fade_out" />
+
+    <action
+        android:id="@+id/action_to_cardsJourney"
+        app:destination="@id/navigation_cards"
+        app:enterAnim="@anim/transition_slide_and_fade_in"
+        app:exitAnim="@anim/transition_fade_out"
+        app:popEnterAnim="@anim/transition_fade_in"
+        app:popExitAnim="@anim/transition_slide_and_fade_out" />
+
+    <action
+        android:id="@+id/action_to_creditScoreJourney"
+        app:destination="@id/creditScoreJourney"
+        app:enterAnim="@anim/transition_slide_and_fade_in"
+        app:exitAnim="@anim/transition_fade_out"
+        app:popEnterAnim="@anim/transition_fade_in"
+        app:popExitAnim="@anim/transition_slide_and_fade_out" />
+
+    <action
+        android:id="@+id/action_to_notificationsJourney"
+        app:destination="@id/notificationsJourney"
+        app:enterAnim="@anim/transition_slide_and_fade_in"
+        app:exitAnim="@anim/transition_fade_out"
+        app:popEnterAnim="@anim/transition_fade_in"
+        app:popExitAnim="@anim/transition_slide_and_fade_out" />
+
+    <action
+        android:id="@+id/action_to_messagesJourney"
+        app:destination="@id/messagesJourney"
+        app:enterAnim="@anim/transition_slide_and_fade_in"
+        app:exitAnim="@anim/transition_fade_out"
+        app:popEnterAnim="@anim/transition_fade_in"
+        app:popExitAnim="@anim/transition_slide_and_fade_out" />
+
+    <action
+        android:id="@+id/action_to_digitalInvestingTradingJourney"
+        app:destination="@id/digitalInvestingTradingJourney"
+        app:enterAnim="@anim/transition_slide_and_fade_in"
+        app:exitAnim="@anim/transition_fade_out"
+        app:popEnterAnim="@anim/transition_fade_in"
+        app:popExitAnim="@anim/transition_slide_and_fade_out"/>
+
+    <action
+        android:id="@+id/action_to_diDashboardJourney"
+        app:destination="@id/diDashboardJourney"
+        app:enterAnim="@anim/transition_slide_and_fade_in"
+        app:exitAnim="@anim/transition_fade_out"
+        app:popEnterAnim="@anim/transition_fade_in"
+        app:popExitAnim="@anim/transition_slide_and_fade_out"/>
+
+    <action
+        android:id="@+id/action_to_overlaysScreen"
+        app:destination="@id/bannerOverlays"
+        app:enterAnim="@anim/transition_slide_and_fade_in"
+        app:exitAnim="@anim/transition_fade_out"
+        app:popEnterAnim="@anim/transition_fade_in"
+        app:popExitAnim="@anim/transition_slide_and_fade_out" />
+
+    <action
+        android:id="@+id/action_to_home_tab"
+        app:destination="@id/homeScreen"
+        app:enterAnim="@anim/transition_slide_and_fade_in"
+        app:exitAnim="@anim/transition_fade_out"
+        app:popEnterAnim="@anim/transition_fade_in"
+        app:popExitAnim="@anim/transition_slide_and_fade_out"
+        app:popUpTo="@id/retailHomeTab"
+        app:popUpToInclusive="true" />
+
+    <action
+        android:id="@+id/action_global_familyTransferOptionsDialog"
+        app:destination="@id/familyTransferOptionsDialog"
+        app:popUpTo="@id/navigation_graph"
+        app:popUpToInclusive="true" />
+
+    <action
+        android:id="@+id/action_to_workspaceSelector"
+        app:destination="@id/workspaces_selector"
+        app:popUpToInclusive="true" />
+
+
+    <include app:graph="@navigation/navigation_profile_header" />
+
+    <!-- Tabs at Home bottom tab -->
+    <include app:graph="@navigation/navigation_dashboard_tab" />
+    <include app:graph="@navigation/navigation_insights_tab" />
+    <include app:graph="@navigation/navigation_cards_tab" />
+
+    <!-- Tabs at Move Money bottom tab -->
+    <include app:graph="@navigation/navigation_movemoney_tab" />
+    <include app:graph="@navigation/navigation_scheduled_payments_tab" />
+
+    <!-- Tabs at Accounts bottom tab -->
+    <include app:graph="@navigation/navigation_accounts_tab" />
+    <include app:graph="@navigation/navigation_pockets_tab" />
+    <include app:graph="@navigation/navigation_households_tab" />
+    <include app:graph="@navigation/navigation_statements_tab" />
+
+    <!-- Tabs at Investment bottom tab -->
+    <include app:graph="@navigation/navigation_investing_overview_tab"/>
+
+</navigation>

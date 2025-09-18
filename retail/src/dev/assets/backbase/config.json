@@ -1,0 +1,23 @@
+{
+  "development": {
+    "debugEnable": false
+  },
+  "backbase": {
+    "serverURL": "https://app.dev.rndret.azure.backbaseservices.com",
+    "localModelPath": "$(contextRoot)/model.json",
+    "experience": "",
+    "version": "6.1.5",
+    "identity": {
+      "baseURL": "https://identity.dev.rndret.azure.backbaseservices.com",
+      "realm": "customer",
+      "clientId": "mobile-client",
+      "applicationKey": "retail"
+    }
+  },
+  "custom": {
+    "default-http-headers": {
+      "X-RNDRET-BAAS": "rndret-dev-92a07ddc-3020-3266-b465-64b3884e31d5"
+    }
+  },
+  "bankTimeZone": "Europe/Amsterdam"
+}

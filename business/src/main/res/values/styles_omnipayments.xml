@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="PaymentReviewBody2Secondary" parent="@style/TextAppearance.Backbase.Body2">
+        <item name="android:textColor">?colorForegroundSupport</item>
+    </style>
+
+    <style name="PaymentReviewBody1MSecondary" parent="@style/TextAppearance.Backbase.Body1.Medium">
+        <item name="android:textColor">?colorForegroundSupport</item>
+    </style>
+
+    <style name="PaymentReviewBody2MSecondary" parent="@style/TextAppearance.Backbase.Body1.Medium">
+        <item name="android:textColor">?colorForegroundSupport</item>
+    </style>
+
+    <style name="PaymentReviewSubtitle2Secondary" parent="@style/TextAppearance.Backbase.Subtitle2.Regular">
+        <item name="android:textColor">?colorForegroundSupport</item>
+    </style>
+
+    <style name="PaymentReviewAmount" parent="@style/TextAppearance.Backbase.H5">
+        <item name="android:textColor">?colorForegroundSupport</item>
+    </style>
+
+    <style name="InternationalSubtitle1Medium">
+        <item name="android:textAppearance">?textAppearanceSubtitle1</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textColor">?colorForegroundDefault</item>
+    </style>
+
+<!--    <style name="BBSearchView" parent="Widget.AppCompat.SearchView">-->
+<!--        <item name="queryBackground">@color/transparent</item>-->
+<!--    </style>-->
+
+    <style name="inputLayoutTextAreaStyle" parent="Widget.Backbase.TextInputLayout.TextArea">
+        <item name="android:layout_marginBottom">0dp</item>
+    </style>
+</resources>

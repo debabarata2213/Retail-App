@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <style name="AppBarLayout.Branded" parent="Widget.Backbase.AppBarLayout">
+        <item name="materialThemeOverlay">@style/AppThemeOverlay.AppBarLayout.Branded</item>
+    </style>
+
+    <style name="AppThemeOverlay.AppBarLayout.Branded" parent="ThemeOverlay.Backbase.AppBarLayout">
+        <item name="toolbarStyle">@style/Toolbar.Branded</item>
+    </style>
+
+    <style name="Toolbar.Branded" parent="Widget.Backbase.Toolbar">
+        <item name="subtitleTextColor">?colorForegroundOnColor</item>
+        <item name="titleTextColor">?colorForegroundOnColor</item>
+        <item name="android:background">?colorBackgroundPage</item>
+    </style>
+
+    <style name="CollapsingToolbar.Branded" parent="Widget.Backbase.CollapsingToolbar">
+        <item name="collapsedTitleTextColor">?colorForegroundOnColor</item>
+        <item name="expandedTitleTextColor">?colorForegroundOnColor</item>
+        <item name="android:background">?colorBackgroundPage</item>
+    </style>
+
+    <!-- Override style to fix MDS OOTB styling - correct expanded title margins and collapsed title paddings-->
+    <style name="AppBarLayout.Modal" parent="Widget.Backbase.AppBarLayout.Modal">
+        <item name="android:background">?colorBackgroundSurface1</item>
+        <item name="materialThemeOverlay">@style/AppThemeOverlay.AppBarLayout.Modal</item>
+    </style>
+
+    <style name="AppThemeOverlay.AppBarLayout.Modal" parent="ThemeOverlay.Backbase.AppBarLayout.Modal">
+        <!-- override actionMenuTextColor to have enabled/disabled menu text color variance -->
+        <item name="actionMenuTextColor">@color/bb_appbar_modal_menu_text_color</item>
+        <item name="collapsingToolbarLayoutStyle">@style/CollapsingToolbar.Modal</item>
+        <item name="actionBarSize">64dp</item>
+    </style>
+
+    <style name="CollapsingToolbar.Modal" parent="Widget.Backbase.CollapsingToolbar">
+        <item name="collapsedTitleTextColor">?colorSubHeaderModalTitle</item>
+        <item name="expandedTitleTextColor">?colorSubHeaderModalTitle</item>
+    </style>
+
+    <style name="AmountTextView" parent="Widget.Backbase.AmountTextView">
+        <item name="enableIsoFormat">@bool/enable_iso_format</item>
+    </style>
+
+    <style name="SummaryStackAmount" parent="Widget.Backbase.SummaryStackAmount">
+        <item name="enableIsoFormat">@bool/enable_iso_format</item>
+    </style>
+
+</resources>

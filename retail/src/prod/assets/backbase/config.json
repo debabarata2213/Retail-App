@@ -1,0 +1,27 @@
+{
+  "development": {
+    "debugEnable": true
+  },
+  "backbase": {
+    "serverURL": "https://app.dev.sdbxaz.azure.backbaseservices.com",
+    "localModelPath": "$(contextRoot)/localModel.json",
+    "experience": "",
+    "version": "6.1.5",
+    "identity": {
+      "baseURL": "https://identity.dev.sdbxaz.azure.backbaseservices.com",
+      "realm": "retail",
+      "clientId": "mobile-client",
+      "applicationKey": "retail"
+    }
+  },
+  "security": {
+    "allowedDomains": [
+      "*"
+    ]
+  },
+  "custom": {
+    "default-http-headers": {
+      "X-SDBXAZ-API-KEY": "academy-3a3f083a-02c3-4910-02c3-0f7eecebfafe"
+    }
+  }
+}

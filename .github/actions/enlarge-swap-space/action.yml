@@ -1,0 +1,10 @@
+name: "Enlarges Linux swap space"
+
+description: Enlarge swap space
+runs:
+  using: "composite"
+  steps:
+    - name: Enlarge swap space
+      run: |
+        ./fastlane/scripts/enlarge-swap-space.sh
+      shell: bash

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:focusable="true"
+    android:background="?selectableItemBackground">
+
+    <com.backbase.android.design.icon.IconView
+        android:id="@+id/transferOptionIcon"
+        android:layout_width="?sizerXXLarge"
+        android:layout_height="?sizerXXLarge"
+        android:layout_marginStart="?spacerMedium"
+        android:layout_marginTop="?spacerSmall"
+        android:layout_marginBottom="?spacerMedium"
+        android:padding="?spacerSmall"
+        app:backgroundRadius="?radiusMedium"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.0"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"/>
+
+    <com.google.android.material.textview.MaterialTextView
+        android:id="@+id/transferOptionText"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="?spacerMedium"
+        android:textAppearance="?attr/textAppearanceSubtitle2Medium"
+        android:textColor="?colorForegroundDefault"
+        app:layout_constraintBottom_toBottomOf="@id/transferOptionIcon"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@+id/transferOptionIcon"
+        app:layout_constraintTop_toTopOf="@id/transferOptionIcon"
+        tools:text="Add money" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,0 +1,38 @@
+{
+  "development": {
+    "debugEnable": false
+  },
+  "backbase": {
+    "serverURL": "https://app.mb-stable.reference.azure.backbaseservices.com",
+    "localModelPath": "$(contextRoot)/model.json",
+    "experience": "",
+    "version": "6.1.5",
+    "identity": {
+      "baseURL": "https://identity.mb-stable.reference.azure.backbaseservices.com",
+      "realm": "business",
+      "clientId": "mobile-client",
+      "applicationKey": "business"
+    }
+  },
+  "custom": {
+    "default-http-headers": {
+      "X-REFERENCE-BAAS": "reference-mb-stable-5e22c2a2-bae9-486f-672f-4cd59c318a47"
+    }
+  },
+  "security": {
+    "sslPinning": {
+      "certificates": [
+        "$(contextRoot)/ssl-certificates/AzureReferenceRETSTABLECert.der",
+        "$(contextRoot)/ssl-certificates/ISRGRootX1CA.der",
+        "$(contextRoot)/ssl-certificates/LetsEncryptR3CA.der"
+      ],
+      "checkChain": true
+    }
+  },
+  "persistentHeaders": {
+    "X-User-Context": [
+      "app.mb-stable.reference.azure.backbaseservices.com"
+    ]
+  },
+  "bankTimeZone": "Europe/Amsterdam"
+}

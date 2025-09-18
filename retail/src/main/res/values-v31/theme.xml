@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+  <style name="Theme.Backbase.USPrototype" parent="Theme.Backbase.Default">
+    <item name="bottomNavigationStyle">@style/Widget.Backbase.BottomNavigationView.RetailUSPrototype</item>
+    <item name="iconAppLogoSquare">@drawable/backbase_ic_app_logo_square</item>
+    <item name="iconAppLogoWide">@drawable/backbase_ic_app_logo_wide</item>
+    <item name="android:windowSplashScreenBackground">?colorBackgroundBrand</item>
+    <item name="colorForegroundDefault">@color/colorForegroundDefaultHex</item>
+    <item name="colorForegroundSupport">@color/colorForegroundSupportHex</item>
+    <item name="colorForegroundSuccess">@color/colorForegroundSuccessHex</item>
+  </style>
+
+  <style name="Theme.Backbase.USPrototype.Thrive" parent="Theme.Backbase.Thrive">
+    <item name="bottomNavigationStyle">@style/Widget.Backbase.BottomNavigationView.RetailUSPrototype</item>
+    <item name="iconAppLogoSquare">@drawable/backbase_ic_app_logo_square</item>
+    <item name="iconAppLogoWide">@drawable/backbase_ic_app_logo_wide</item>
+    <item name="android:windowSplashScreenBackground">?colorBackgroundBrand</item>
+    <item name="colorForegroundDefault">@color/colorForegroundDefaultHex</item>
+    <item name="colorForegroundSupport">@color/colorForegroundSupportHex</item>
+    <item name="colorForegroundSuccess">@color/colorForegroundSuccessHex</item>
+  </style>
+
+  <color name="colorForegroundDefaultHex">#ff262626</color>
+  <color name="colorForegroundSupportHex">#ff424242</color>
+  <color name="colorForegroundSuccessHex">#ff108360</color>
+</resources>

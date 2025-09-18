@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+  <item
+      android:id="@+id/notifications"
+      android:icon="?attr/iconNotifications"
+      android:title="@string/usApp.mainMenu.notifications"
+      app:actionLayout="@layout/top_bar_notifications_action_view"
+      app:showAsAction="ifRoom" />
+</menu>

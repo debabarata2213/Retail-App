@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <domain-config cleartextTrafficPermitted="false">
+        <domain includeSubdomains="true">bus-stable.reference.azure.backbaseservices.com</domain>
+        <pin-set>
+            <pin digest="SHA-256">1d+6v/dAyr4vdUlnmlE7vwQHaHeNRnuIjEdXeEeNUS0=</pin>
+        </pin-set>
+    </domain-config>
+</network-security-config>
