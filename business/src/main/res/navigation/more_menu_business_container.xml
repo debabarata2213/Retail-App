@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/more_journey_container"
+    app:startDestination="@id/moreListFragment">
+
+    <fragment
+        android:id="@+id/moreListFragment"
+        android:name="com.backbase.android.retail.journey.more.MoreJourney"
+        android:label="MoreListFragment">
+        <argument
+            android:name="configurationName"
+            android:defaultValue="Default_More_Menu_Journey_MoreMenuJourneyConfiguration_Config"
+            app:argType="string" />
+        <action
+            android:id="@+id/action_moreListFragment_to_authenticationJourney"
+            app:destination="@id/authenticationJourney"
+            app:enterAnim="@anim/bb_default_enter"
+            app:exitAnim="@anim/bb_default_exit"
+            app:popEnterAnim="@anim/bb_default_pop_enter"
+            app:popExitAnim="@anim/bb_default_pop_exit" />
+        <action
+            android:id="@+id/action_moreListFragment_to_endSessionFragment"
+            app:destination="@id/endSessionFragment"
+            app:enterAnim="@anim/bb_default_enter"
+            app:exitAnim="@anim/bb_default_exit"
+            app:popEnterAnim="@anim/bb_default_pop_enter"
+            app:popExitAnim="@anim/bb_default_pop_exit"
+            app:popUpTo="@id/workspaces_selector"
+            app:popUpToInclusive="true"/>
+        <action
+            android:id="@+id/action_moreListFragment_to_workspace_switcher_bottom_sheet"
+            app:destination="@id/workspace_switcher_bottom_sheet" />
+        <action
+            android:id="@+id/action_moreListFragment_to_userProfileJourney"
+            app:destination="@id/userProfileJourney"
+            app:enterAnim="@anim/bb_default_enter"
+            app:exitAnim="@anim/bb_default_exit"
+            app:popEnterAnim="@anim/bb_default_pop_enter"
+            app:popExitAnim="@anim/bb_default_pop_exit"/>
+        <action
+            android:id="@+id/action_moreListFragment_to_accountStatementsJourney"
+            app:destination="@id/accountStatementsJourney"
+            app:enterAnim="@anim/bb_default_enter"
+            app:exitAnim="@anim/bb_default_exit"
+            app:popEnterAnim="@anim/bb_default_pop_enter"
+            app:popExitAnim="@anim/bb_default_pop_exit" />
+        <action
+            android:id="@+id/action_moreListFragment2_to_messagesJourney"
+            app:destination="@id/messagesJourney"
+            app:enterAnim="@anim/bb_default_enter"
+            app:exitAnim="@anim/bb_default_exit"
+            app:popEnterAnim="@anim/bb_default_pop_enter"
+            app:popExitAnim="@anim/bb_default_pop_exit" />
+        <action
+            android:id="@+id/action_moreListFragment_to_rtcJourney"
+            app:destination="@id/rtcJourney"
+            app:enterAnim="@anim/bb_default_enter"
+            app:exitAnim="@anim/bb_default_exit"
+            app:popEnterAnim="@anim/bb_default_pop_enter"
+            app:popExitAnim="@anim/bb_default_pop_exit"/>
+        <action
+            android:id="@+id/action_moreListFragment_to_notificationsJourney"
+            app:destination="@id/notificationsJourney"
+            app:enterAnim="@anim/bb_default_enter"
+            app:exitAnim="@anim/bb_default_exit"
+            app:popEnterAnim="@anim/bb_default_pop_enter"
+            app:popExitAnim="@anim/bb_default_pop_exit"/>
+        <action
+            android:id="@+id/action_moreListFragment_to_appointmentsJourney"
+            app:destination="@id/appointmentsJourney"
+            app:enterAnim="@anim/bb_default_enter"
+            app:exitAnim="@anim/bb_default_exit"
+            app:popEnterAnim="@anim/bb_default_pop_enter"
+            app:popExitAnim="@anim/bb_default_pop_exit"/>
+        <action
+            android:id="@+id/action_moreListFragment_to_marketingPreferencesScreen"
+            app:destination="@id/marketingPreferencesScreen"
+            app:enterAnim="@anim/bb_default_enter"
+            app:exitAnim="@anim/bb_default_exit"
+            app:popEnterAnim="@anim/bb_default_pop_enter"
+            app:popExitAnim="@anim/bb_default_pop_exit"/>
+    </fragment>
+
+    <fragment
+        android:id="@+id/authenticationJourney"
+        android:name="com.backbase.android.identity.journey.authentication.AuthenticationJourney"
+        android:label="Authentication Journey">
+        <argument
+            android:name="bottom_navigation_bundle"
+            android:defaultValue="HIDE"
+            app:argType="string" />
+        <action
+            android:id="@+id/action_authenticationJourneyFragment_to_workspaceSelector"
+            app:destination="@id/workspaces_selector"
+            app:popUpTo="@+id/authenticationJourney"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/userProfileJourney"
+        android:name="com.backbase.android.identity.journey.userprofile.UserProfileJourney"
+        android:label="User Profile Journey"/>
+
+    <fragment
+        android:id="@+id/messagesJourney"
+        android:name="com.backbase.engagementchannels.messages.MessagesJourney"
+        android:label="Messages Journey"
+        tools:layout="@layout/messages_journey"/>
+
+    <dialog
+        android:id="@+id/endSessionFragment"
+        android:name="com.backbase.modelbank.businessbankingapp.auth.session.EndSessionFragment"
+        android:label="EndSessionFragment" />
+
+    <dialog
+        android:id="@+id/workspace_switcher_bottom_sheet"
+        android:name="com.backbase.android.business.journey.workspaces.view.WorkspaceSwitcherBottomSheet">
+        <argument
+            android:name="configurationName"
+            android:defaultValue="Default_Workspace_Switcher_WorkspaceSwitcherScreenConfiguration_Config"
+            app:argType="string" />
+    </dialog>
+
+    <fragment
+        android:id="@+id/accountStatementsJourney"
+        android:name="com.backbase.android.retail.journey.accountstatements.AccountStatementsJourney"
+        android:label="Account Statements Journey"/>
+
+    <fragment
+        android:id="@+id/rtcJourney"
+        android:name="com.backbase.android.retail.journey.rtc.RTCJourney"
+        android:label="RTC Journey"/>
+
+    <fragment
+        android:id="@+id/notificationsJourney"
+        android:name="com.backbase.engagementchannels.notifications.NotificationsJourney"
+        android:label="Notifications Journey" />
+
+    <fragment
+        android:id="@+id/appointmentsJourney"
+        android:name="com.backbase.android.retail.journey.appointments.AppointmentsJourney"
+        android:label="Appointments Journey" />
+
+    <fragment
+        android:id="@+id/marketingPreferencesScreen"
+        android:name="com.backbase.engagementchannels.notifications.screen.marketing_preferences.MarketingPreferencesScreen"
+        android:label="Marketing Preferences Screen" />
+</navigation>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- temporary override for a bug in User Profile Journey. To be removed in 2025.06 -->
+
+<resources>
+    <style name="Widget.BackbaseIdentity.UserProfileJourney.PersonalInformation.Toolbar" parent="">
+        <item name="titleTextColor">?colorForegroundDefault</item>
+    </style>
+</resources>

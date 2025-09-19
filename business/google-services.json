@@ -1,0 +1,443 @@
+{
+  "project_info": {
+    "project_number": "998872685603",
+    "firebase_url": "https://project-moustache.firebaseio.com",
+    "project_id": "project-moustache",
+    "storage_bucket": "project-moustache.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:998872685603:android:ee8cfa04777b55e743a596",
+        "android_client_info": {
+          "package_name": "com.backbase.modelbank.businessbankingapp"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "998872685603-3fo23qknteccejrqsuhmv505506fijp5.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDPXBJIE1uF--8cfj-gSCyW1Q_h0XD5mN8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "998872685603-3fo23qknteccejrqsuhmv505506fijp5.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "998872685603-2nvk0jh84tihanfuo5r9agd4afun7ocb.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.backbase.product-led.retail-app"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:998872685603:android:f49f9647cd12382743a596",
+        "android_client_info": {
+          "package_name": "com.backbase.modelbank.businessbankingapp.dev"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "998872685603-3fo23qknteccejrqsuhmv505506fijp5.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDPXBJIE1uF--8cfj-gSCyW1Q_h0XD5mN8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "998872685603-3fo23qknteccejrqsuhmv505506fijp5.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "998872685603-2nvk0jh84tihanfuo5r9agd4afun7ocb.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.backbase.product-led.retail-app"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:998872685603:android:87620dd172b512f243a596",
+        "android_client_info": {
+          "package_name": "com.backbase.modelbank.businessbankingapp.stg"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "998872685603-3fo23qknteccejrqsuhmv505506fijp5.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDPXBJIE1uF--8cfj-gSCyW1Q_h0XD5mN8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "998872685603-3fo23qknteccejrqsuhmv505506fijp5.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "998872685603-2nvk0jh84tihanfuo5r9agd4afun7ocb.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.backbase.product-led.retail-app"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:998872685603:android:2a5521e8009a3a7743a596",
+        "android_client_info": {
+          "package_name": "com.backbase.modelbank.businessbankingapp.universal"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "998872685603-3fo23qknteccejrqsuhmv505506fijp5.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDPXBJIE1uF--8cfj-gSCyW1Q_h0XD5mN8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "998872685603-3fo23qknteccejrqsuhmv505506fijp5.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "998872685603-2nvk0jh84tihanfuo5r9agd4afun7ocb.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.backbase.product-led.retail-app"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:998872685603:android:ef295905d9d8b46943a596",
+        "android_client_info": {
+          "package_name": "com.backbase.modelbank.businessbankingapp.universal.dev"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "998872685603-3fo23qknteccejrqsuhmv505506fijp5.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDPXBJIE1uF--8cfj-gSCyW1Q_h0XD5mN8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "998872685603-3fo23qknteccejrqsuhmv505506fijp5.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "998872685603-2nvk0jh84tihanfuo5r9agd4afun7ocb.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.backbase.product-led.retail-app"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:998872685603:android:370d7c8122621c0a43a596",
+        "android_client_info": {
+          "package_name": "com.backbase.modelbank.businessbankingapp.universal.stg"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "998872685603-3fo23qknteccejrqsuhmv505506fijp5.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDPXBJIE1uF--8cfj-gSCyW1Q_h0XD5mN8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "998872685603-3fo23qknteccejrqsuhmv505506fijp5.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "998872685603-2nvk0jh84tihanfuo5r9agd4afun7ocb.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.backbase.product-led.retail-app"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:998872685603:android:94787be92446791243a596",
+        "android_client_info": {
+          "package_name": "com.backbase.modelbank.retailbankingapp"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "998872685603-3fo23qknteccejrqsuhmv505506fijp5.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDPXBJIE1uF--8cfj-gSCyW1Q_h0XD5mN8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "998872685603-3fo23qknteccejrqsuhmv505506fijp5.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "998872685603-2nvk0jh84tihanfuo5r9agd4afun7ocb.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.backbase.product-led.retail-app"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:998872685603:android:3efac6dca8cbb59043a596",
+        "android_client_info": {
+          "package_name": "com.backbase.modelbank.retailbankingapp.dev"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "998872685603-3fo23qknteccejrqsuhmv505506fijp5.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDPXBJIE1uF--8cfj-gSCyW1Q_h0XD5mN8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "998872685603-3fo23qknteccejrqsuhmv505506fijp5.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "998872685603-2nvk0jh84tihanfuo5r9agd4afun7ocb.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.backbase.product-led.retail-app"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:998872685603:android:7cf8af3e9f63845143a596",
+        "android_client_info": {
+          "package_name": "com.backbase.modelbank.retailbankingapp.stg"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "998872685603-3fo23qknteccejrqsuhmv505506fijp5.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDPXBJIE1uF--8cfj-gSCyW1Q_h0XD5mN8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "998872685603-3fo23qknteccejrqsuhmv505506fijp5.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "998872685603-2nvk0jh84tihanfuo5r9agd4afun7ocb.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.backbase.product-led.retail-app"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:998872685603:android:d34cc3e5294ed23343a596",
+        "android_client_info": {
+          "package_name": "com.backbase.modelbank.wealthmanagementapp"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "998872685603-3fo23qknteccejrqsuhmv505506fijp5.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDPXBJIE1uF--8cfj-gSCyW1Q_h0XD5mN8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "998872685603-3fo23qknteccejrqsuhmv505506fijp5.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "998872685603-2nvk0jh84tihanfuo5r9agd4afun7ocb.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.backbase.product-led.retail-app"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:998872685603:android:1fbef314da52d0cd43a596",
+        "android_client_info": {
+          "package_name": "com.backbase.modelbank.wealthmanagementapp.dev"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "998872685603-3fo23qknteccejrqsuhmv505506fijp5.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDPXBJIE1uF--8cfj-gSCyW1Q_h0XD5mN8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "998872685603-3fo23qknteccejrqsuhmv505506fijp5.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "998872685603-2nvk0jh84tihanfuo5r9agd4afun7ocb.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.backbase.product-led.retail-app"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:998872685603:android:bcaad1dcfec2645343a596",
+        "android_client_info": {
+          "package_name": "com.backbase.modelbank.wealthmanagementapp.stg"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "998872685603-3fo23qknteccejrqsuhmv505506fijp5.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDPXBJIE1uF--8cfj-gSCyW1Q_h0XD5mN8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "998872685603-3fo23qknteccejrqsuhmv505506fijp5.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "998872685603-2nvk0jh84tihanfuo5r9agd4afun7ocb.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.backbase.product-led.retail-app"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

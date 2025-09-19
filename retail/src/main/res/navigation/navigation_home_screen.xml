@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/navigation_home_screen"
+    app:startDestination="@id/retailHomeTab">
+
+    <fragment
+        android:id="@+id/retailHomeTab"
+        android:name="com.backbase.android.design.header.TabHeaderFragment" />
+
+    <fragment
+        android:id="@+id/retailMoveMoneyTab"
+        android:name="com.backbase.android.design.header.TabHeaderFragment" />
+
+    <fragment
+        android:id="@+id/retailAccountsTab"
+        android:name="com.backbase.android.design.header.TabHeaderFragment" />
+
+    <fragment
+        android:id="@+id/retailPocketsTab"
+        android:name="com.backbase.android.design.header.TabHeaderFragment" />
+
+    <fragment
+        android:id="@+id/wealthInvestingTab"
+        android:name="com.backbase.android.design.header.TabHeaderFragment" />
+
+    <fragment
+        android:id="@+id/retailCardsTab"
+        android:name="com.backbase.android.design.header.TabHeaderFragment" />
+
+    <fragment
+        android:id="@+id/retailFamilyTab"
+        android:name="com.backbase.android.design.header.TabHeaderFragment" />
+
+    <fragment
+        android:id="@+id/retailHelpTab"
+        android:name="com.backbase.android.design.header.TabHeaderFragment" />
+
+    <fragment
+        android:id="@+id/retailInsightsTab"
+        android:name="com.backbase.android.design.header.TabHeaderFragment" />
+
+    <fragment
+        android:id="@+id/retailScheduledTab"
+        android:name="com.backbase.android.design.header.TabHeaderFragment" />
+
+    <fragment
+        android:id="@+id/retailHistoryTab"
+        android:name="com.backbase.android.design.header.TabHeaderFragment" />
+
+    <include app:graph="@navigation/navigation_dashboard_tab"/>
+
+</navigation>

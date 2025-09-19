@@ -1,0 +1,9 @@
+Release 2024.10
+
+New Feature:
+
+    - Updated application structure to have common falvours USA and Universal as one deliverable
+    - Updated all libraries to major version.
+    - This release will contain breaking changes.
+
+Bug Fixes:

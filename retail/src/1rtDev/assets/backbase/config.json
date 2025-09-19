@@ -1,0 +1,28 @@
+{
+  "development": {
+    "debugEnable": true
+  },
+  "backbase": {
+    "serverURL": "https://app.mbdev.rndde.azure.backbaseservices.com",
+    "localModelPath": "$(contextRoot)/model.json",
+    "experience": "",
+    "version": "6.1.5",
+    "identity": {
+      "baseURL": "https://identity.mbdev.rndde.azure.backbaseservices.com",
+      "realm": "retail",
+      "clientId": "mobile-client",
+      "applicationKey": "retail"
+    }
+  },
+  "custom": {
+    "default-http-headers": {
+      "X-RNDDE-BAAS": "rndde-mbdev-0d8d019d-5f17-07f0-d239-18335b5e3c6b"
+    }
+  },
+  "persistentHeaders": {
+    "X-User-Context": [
+      "app.mbdev.rndde.azure.backbaseservices.com"
+    ]
+  },
+  "bankTimeZone": "Europe/Amsterdam"
+}

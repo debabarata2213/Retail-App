@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <external-path
+        name="external_files"
+        path="." />
+    <files-path
+        name="allfiles"
+        path="/"/>
+    <files-path
+        name="tmp"
+        path="tmp/"/>
+    <cache-path
+        name="cached_files"
+        path="." />
+</paths>

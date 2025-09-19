@@ -1,0 +1,12 @@
+name: Release sources to repo
+
+on:
+  push:
+    tags:
+      - "[2-9][0-9][0-9][0-9].[0-9][0-9]*"
+
+jobs:
+  publish-zips:
+    name: Release sources to repo
+    uses: backbase-common/workflows/.github/workflows/internal-release-sources-to-repo.yaml@main
+    secrets: inherit

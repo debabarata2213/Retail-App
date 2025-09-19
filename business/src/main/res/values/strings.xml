@@ -1,0 +1,78 @@
+<resources>
+    <string name="app_name">Business</string>
+    <string name="app_version">Backbase %s</string>
+    <string name="hello">Hello %s</string>
+    <string name="bb_menu_item_title_notifications">Notifications</string>
+    <string name="bb_home_tab">Home</string>
+    <string name="bb_move_money_tab">Move money</string>
+    <string name="bb_transfers_tab">Transfers</string>
+    <string name="bb_batches_tab">Batches</string>
+    <string name="bb_dashboard_title">Dashboard</string>
+    <string name="bb_dashboard_quick_action_add_contact">Add contact</string>
+    <string name="bb_dashboard_quick_action_deposit">Deposit Check</string>
+    <string name="bb_dashboard_quick_action_new_payment">Transfer</string>
+    <string name="bb_accounts_tab">Accounts</string>
+    <string name="bb_approvals_tab">Approvals</string>
+    <string name="bb_cards_tab">Cards</string>
+    <string name="bb_statements_tab">Statements</string>
+    <string name="bb_checks_tab">Checks</string>
+    <string name="bb_payments">Transfers</string>
+    <string name="bb_contacts">Contacts</string>
+
+    <string name="bb_more_menu_section_profile">Profile</string>
+    <string name="bb_more_menu_item_title_personal_info">Personal info</string>
+    <string name="bb_more_menu_item_subtitle_personal_info">Change email address or phone number</string>
+    <string name="bb_more_menu_section_communication">Communication</string>
+    <string name="bb_more_menu_item_title_messages">Messages</string>
+    <string name="bb_more_menu_item_subtitle_messages">View and send messages</string>
+    <string name="bb_more_menu_item_title_notifications">Notifications</string>
+    <string name="bb_more_menu_item_subtitle_notifications">View and manage notifications</string>
+    <string name="bb_more_menu_item_title_marketing_preferences">Marketing Preferences</string>
+    <string name="bb_more_menu_item_subtitle_marketing_preferences">Personalise your experiences within the app</string>
+    <string name="bb_more_menu_item_title_account_statements">Account statements</string>
+    <string name="bb_more_menu_item_subtitle_account_statements">View and manage statements</string>
+    <string name="bb_more_menu_item_title_appointments">Appointments</string>
+    <string name="bb_more_menu_item_subtitle_appointments">Book an appointment</string>
+    <string name="bb_more_menu_item_title_rtc">Live chat</string>
+    <string name="bb_more_menu_item_subtitle_rtc">Talk to a support agent</string>
+    <string name="bb_more_menu_section_move_money">Move money</string>
+    <string name="bb_more_menu_item_title_batches">Batches</string>
+    <string name="bb_more_menu_section_manage">Manage</string>
+    <string name="bb_more_menu_item_title_contacts">Contacts</string>
+    <string name="bb_more_menu_item_title_cards">Cards</string>
+    <string name="bb_more_menu_section_security">Security</string>
+    <string name="bb_more_menu_item_title_enable_biometrics">Enable biometrics</string>
+    <string name="bb_more_menu_item_subtitle_enable_biometrics">Enable your fingerprint or face recognition</string>
+    <string name="bb_more_menu_item_title_passcode">Change passcode</string>
+    <string name="bb_more_menu_item_subtitle_passcode">Create a new passcode to secure your account</string>
+    <string name="bb_more_menu_item_title_biometrics_enabled">Biometrics is enabled</string>
+    <string name="bb_more_menu_item_title_logout">Logout</string>
+    <string name="bb_more_menu_dialog_button_cancel">Cancel</string>
+    <string name="bb_more_menu_dialog_button_logout">Logout</string>
+    <string name="bb_more_menu_dialog_message">Are you sure you want to logout?</string>
+    <string name="bb_more_menu_item_title_rdc">Deposit checks</string>
+    <string name="bb_more_menu_item_title_deposit_check">Deposit a check</string>
+    <string name="bb_more_menu_item_subtitle_deposit_check">Deposit a check with your camera</string>
+    <string name="more_menu_item_title_deposit_history">Deposit history</string>
+    <string name="more_menu_item_subtitle_deposit_history">View list of all deposited checks</string>
+
+    <string name="bb_accounts_and_transactions_toolbar_manage_accounts_title">Manage Account</string>
+
+    <string name="bb_card_product_multi_use_title">Multi-use virtual</string>
+    <string name="bb_card_product_single_use_title">Single-use virtual</string>
+    <string name="bb_card_product_standard_title">Backbase Standard</string>
+    <string name="bb_card_product_green_title">Backbase Green</string>
+    <string name="bb_card_product_gold_title">Backbase Gold</string>
+    <string name="bb_card_product_multi_use_description">Convenient and free virtual card for multiple transactions</string>
+    <string name="bb_card_product_single_use_description">Secure and free virtual card designed for one-time online payments</string>
+    <string name="bb_card_product_standard_description">Reliable debit card for your everyday transactions and withdrawals</string>
+    <string name="bb_card_product_green_description">Biodegradable debit card for the conscious spender</string>
+    <string name="bb_card_product_gold_description">Prestigious card with premium benefits and financial flexibility</string>
+
+    <string name="bb_dashboard_quick_action_item_transfer">Transfer</string>
+    <string name="bb_dashboard_quick_action_item_add_contact">Add contact</string>
+    <string name="bb_dashboard_reorder_screen_button">Apply changes</string>
+
+    <string name="bb_notifications_unread_contentDescription">You have unread notifications!</string>
+    <string name="bb_notifications_notifications_contentDescription">Notifications</string>
+</resources>

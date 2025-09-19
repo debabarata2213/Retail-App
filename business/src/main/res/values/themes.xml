@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <style name="AppTheme" parent="Theme.Backbase.Default">
+        <item name="amountTextViewStyle">@style/AmountTextView</item>
+        <item name="summaryStackAmountStyle">@style/SummaryStackAmount</item>
+        <item name="appBarLayoutModalStyle">@style/AppBarLayout.Modal</item>
+        <item name="colorForegroundDefault">@color/colorForegroundDefaultHex</item>
+        <item name="colorForegroundSupport">@color/colorForegroundSupportHex</item>
+        <item name="colorForegroundSuccess">@color/colorForegroundSuccessHex</item>
+    </style>
+
+    <!-- Overrided theme for OmniPaymentsJourney secondary screens -->
+    <style name="FullScreenDialog" parent="Theme.Backbase.Default">
+        <item name="android:paddingRight">0dp</item>
+        <item name="android:paddingLeft">0dp</item>
+        <item name="android:windowSoftInputMode">adjustResize</item>
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="appBarLayoutModalStyle">@style/AppBarLayout.Modal</item>
+    </style>
+
+</resources>

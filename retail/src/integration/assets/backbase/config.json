@@ -1,0 +1,21 @@
+{
+  "development": {
+    "debugEnable": true
+  },
+  "backbase": {
+    "serverURL": "https://retail-universal.ret-dev-int.rndret.azure.backbaseservices.com",
+    "version": "6.1.5",
+    "identity": {
+      "baseURL": "https://identity.ret-dev-int.rndret.azure.backbaseservices.com",
+      "realm": "customer",
+      "clientId": "mobile-client",
+      "applicationKey": "retail"
+    }
+  },
+  "custom": {
+    "default-http-headers": {
+      "X-RNDRET-BAAS": "rndret-ret-dev-int-56aa6566-643f-131d-f47c-f692fecd4911"
+    }
+  },
+  "bankTimeZone": "Europe/Amsterdam"
+}

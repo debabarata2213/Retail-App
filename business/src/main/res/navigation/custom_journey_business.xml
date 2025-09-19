@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Remove this file when you have all journeys -->
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/custom_journey_business"
+    app:startDestination="@id/mainScreen">
+
+
+    <fragment
+        android:id="@+id/mainScreen"
+        android:name="com.backbase.android.app.view.CustomFragment"
+        android:label="Main screen"
+        tools:layout="@layout/custom_fragment"/>
+
+</navigation>

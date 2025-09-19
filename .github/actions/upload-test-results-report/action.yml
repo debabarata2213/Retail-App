@@ -1,0 +1,44 @@
+name: "Upload test results report"
+
+inputs:
+  matrix_api:
+    description: "Strategy Matrix API"
+    required: true
+  matrix_emulator:
+    description: "Strategy Matrix Emulator"
+    required: true
+  matrix_test_suite:
+    description: "Strategy Matrix Test Suite"
+    required: true
+  matrix_test_package:
+    description: "Strategy Matrix Test Package"
+    required: true
+  matrix_env:
+    description: "Strategy Matrix Env variable"
+    required: true
+  matrix_app:
+    description: "Strategy Matrix App variable"
+    required: true
+
+description: Upload test results report
+runs:
+  using: "composite"
+  steps:
+    - name: Upload jUnit report
+      if: always()
+      uses: actions/upload-artifact@v4
+      with:
+        name: ui_tests_results_${{ inputs.matrix_emulator }}_API${{ inputs.matrix_api }}_testSuite-${{ inputs.matrix_test_suite }}-${{ inputs.matrix_test_package }}
+        path: ${{ inputs.matrix_app }}/build/reports/androidTests/connected/debug/flavors/${{ inputs.matrix_env }}
+
+    - name: Generate Allure report
+      shell: bash
+      run: |
+        allure generate -c --single-file ${{ inputs.matrix_app }}/build/reports/allure-results -o allure-report
+
+    - name: Upload Allure report
+      if: always()
+      uses: actions/upload-artifact@v4
+      with:
+        name: allure-report-${{ inputs.matrix_emulator }}-API${{ inputs.matrix_api }}-${{ inputs.matrix_test_suite }}-${{ inputs.matrix_test_package }}
+        path: allure-report/

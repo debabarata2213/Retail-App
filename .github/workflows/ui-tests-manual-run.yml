@@ -1,0 +1,157 @@
+name: "UI Tests (Manual Trigger)"
+
+#   IMPORTANT TO KNOW
+#
+# - This workflow can be triggered manually to run existing ui tests on any chosen branch.
+
+on:
+  workflow_dispatch:
+    inputs:
+      api:
+        description: 'API Level (26-34)'
+        required: true
+        default: '30'
+      target:
+        description: 'Target of the system image'
+        required: true
+        default: 'aosp_atd'
+        type: choice
+        options:
+          - default
+          - google_apis
+          - playstore-v8a
+          - aosp_atd
+          - google_atd
+      arch:
+        description: 'CPU architecture'
+        required: true
+        default: 'x86'
+        type: choice
+        options:
+          - x86
+          - x86_64
+          - arm64-v8a
+      channel:
+        description: 'Channel to download the SDK components from'
+        required: true
+        default: 'canary'
+        type: choice
+        options:
+          - stable
+          - beta
+          - dev
+          - canary
+      emulator:
+        description: 'Emulator (pixel_5, pixel_6, Nexus 6)'
+        required: true
+        default: 'pixel_5'
+      test_suite:
+        description: 'Test suite (Smoke, Regression)'
+        required: true
+        default: 'Smoke'
+        type: choice
+        options:
+          - Smoke
+          - Regression
+      test_package:
+        description: 'Single Test Package (dashboard or cards or contacts )'
+        type: string
+        default: ''
+      env:
+        description: 'Environment (1rtDev, 1rtStg, 1rtProd, stg, prod)'
+        required: true
+        default: '1rtStg'
+        type: choice
+        options:
+          - 1rtDev
+          - 1rtStg
+          - 1rtProd
+          - stg
+          - prod
+      app:
+        description: 'Choose the app where you want to execute the test'
+        required: true
+        default: 'business'
+        type: choice
+        options:
+          - retail
+          - business
+
+env:
+  APP_SIGN_KEYSTORE_PATH: /tmp/keystore
+  CACHE_BUNDLER: ~/.bundler
+
+jobs:
+  build:
+    name: "UI Test ( ENV: ${{ github.event.inputs.app }} ${{ github.event.inputs.env }} , EMULATOR & API: ${{ github.event.inputs.emulator }} - ${{ github.event.inputs.api }} , TEST PACKAGE: ${{ github.event.inputs.test_package }} | ${{ github.event.inputs.test_suite }} )"
+    runs-on: macos-14-large
+    timeout-minutes: 200
+
+    steps:
+      - name: Checkout default branch
+        uses: actions/checkout@v4
+
+      - name: Setup environment
+        uses: ./.github/actions/setup-environment
+        with:
+          secret_keystore: ${{ secrets.KEYSTORE }}
+          google_maps_api_key: ${{ secrets.GOOGLE_MAPS_API_KEY }}
+          identity_mailosaur_api_key: ${{ secrets.IDENTITY_MAILOSAUR_API_KEY }}
+          repo_username: ${{ secrets.BAAS_BB_ARTIFACTORY_ANDROID_USERNAME }}
+          repo_password: ${{ secrets.BAAS_BB_ARTIFACTORY_ANDROID_PASSWORD }}
+
+      - name: Gradle cache
+        uses: gradle/actions/setup-gradle@v3
+
+      - name: AVD Cache
+        uses: actions/cache/restore@v4
+        id: avd-cache
+        with:
+          path: |
+            ~/.android/avd/*
+            ~/.android/adb*
+          key: ${{ github.event.inputs.target }}_${{ github.event.inputs.api }}
+
+      - name: create AVD and generate snapshot for caching
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: ${{ github.event.inputs.api }}
+          target: ${{ github.event.inputs.target }}
+          arch: ${{ github.event.inputs.arch }}
+          profile: ${{ github.event.inputs.emulator }}
+          channel: ${{ github.event.inputs.channel }}
+          ram-size: 3068MB
+          force-avd-creation: false
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          disable-animations: true
+          avd-name: ${{ github.event.inputs.target }}_${{ github.event.inputs.api }}
+          script: echo "Generated AVD snapshot for caching."
+
+      - name: Run UI Tests
+        uses: ./.github/actions/ui-test
+        with:
+          matrix_api: ${{ github.event.inputs.api }}
+          matrix_target: ${{ github.event.inputs.target }}
+          matrix_emulator: ${{ github.event.inputs.emulator }}
+          matrix_test_suite: ${{ github.event.inputs.test_suite }}
+          matrix_test_package: ${{ github.event.inputs.test_package }}
+          matrix_env: ${{ github.event.inputs.env }}
+          matrix_app: ${{ github.event.inputs.app }}
+          app_sign_key_alias: ${{ secrets.APP_SIGN_KEY_ALIAS }}
+          app_sign_key_password: ${{ secrets.APP_SIGN_KEY_PASSWORD }}
+          app_sign_store_password: ${{ secrets.APP_SIGN_STORE_PASSWORD }}
+          github_run_id: ${{ env.GITHUB_RUN_ID }}
+          baas_bb_artifactory_android_username: ${{ secrets.BAAS_BB_ARTIFACTORY_ANDROID_USERNAME }}
+          baas_bb_artifactory_android_password: ${{ secrets.BAAS_BB_ARTIFACTORY_ANDROID_PASSWORD }}
+          cache_bundler: ${{ env.CACHE_BUNDLER }}
+
+      - name: Upload test results report
+        if: always()
+        uses: ./.github/actions/upload-test-results-report
+        with:
+          matrix_api: ${{ github.event.inputs.api }}
+          matrix_emulator: ${{ github.event.inputs.emulator }}
+          matrix_test_suite: ${{ github.event.inputs.test_suite }}
+          matrix_test_package: ${{ github.event.inputs.test_package }}
+          matrix_env: ${{ github.event.inputs.env }}
+          matrix_app: ${{ github.event.inputs.app }}

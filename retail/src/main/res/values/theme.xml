@@ -1,0 +1,55 @@
+<resources>
+  <style name="Theme.Backbase.USPrototype" parent="Theme.Backbase.Default">
+
+    <item name="colorPrimary">#4CAF50</item>
+    <item name="bottomNavigationStyle">@style/Widget.Backbase.BottomNavigationView.RetailUSPrototype</item>
+    <item name="iconAppLogoSquare">@drawable/backbase_ic_app_logo_square</item>
+    <item name="iconAppLogoWide">@drawable/backbase_ic_app_logo_wide</item>
+    <item name="bottomSheetDragHandleStyle">@style/Widget.MaterialComponents.BottomSheet.DragHandle</item>
+    <item name="colorForegroundDefault">@color/colorForegroundDefaultHex</item>
+    <item name="colorForegroundSupport">@color/colorForegroundSupportHex</item>
+    <item name="colorForegroundSuccess">@color/colorForegroundSuccessHex</item>
+    <item name="android:windowBackground">@drawable/app_window_background</item>
+  </style>
+
+  <style name="Theme.Backbase.USPrototype.Thrive" parent="Theme.Backbase.Thrive">
+
+    <item name="bottomNavigationStyle">@style/Widget.Backbase.BottomNavigationView.RetailUSPrototype</item>
+    <item name="iconAppLogoSquare">@drawable/backbase_ic_app_logo_square</item>
+    <item name="iconAppLogoWide">@drawable/backbase_ic_app_logo_wide</item>
+    <item name="colorForegroundDefault">@color/colorForegroundDefaultHex</item>
+    <item name="colorForegroundSupport">@color/colorForegroundSupportHex</item>
+    <item name="colorForegroundSuccess">@color/colorForegroundSuccessHex</item>
+    <item name="android:windowBackground">@drawable/app_window_background</item>
+  </style>
+
+
+  <color name="colorForegroundDefaultHex">#ff262626</color>
+  <color name="colorForegroundSupportHex">#ff424242</color>
+  <color name="colorForegroundSuccessHex">#ff108360</color>
+
+  <style name="Widget.Backbase.BottomNavigationView.RetailUSPrototype" parent="Widget.Backbase.BottomNavigation">
+    <item name="labelVisibilityMode">labeled</item>
+  </style>
+
+  <!-- This change is needed to override style of BottomSheetDragHandle. https://github.com/material-components/material-components-android/issues/3178 -->
+  <style name="Widget.MaterialComponents.BottomSheet.DragHandle" parent="Widget.Material3.BottomSheet.DragHandle">
+    <item name="tint">?colorOnSurface</item>
+    <item name="android:alpha">0.4</item>
+  </style>
+
+  <style name="ThemeOverlay.BackbaseReorderTile.Dialog" parent="">
+    <item name="android:windowNoTitle">true</item>
+    <item name="android:windowTranslucentStatus">false</item>
+    <item name="android:windowTranslucentNavigation">false</item>
+    <item name="android:statusBarColor">@android:color/transparent</item>
+    <item name="android:navigationBarColor">@color/bds_fullscreenSystemNavigationBar</item>
+    <item name="maxActionInlineWidth">@dimen/design_snackbar_action_inline_max_width</item>
+    <item name="buttonStylePrimary">@style/Widget.Backbase.Button.Primary</item>
+  </style>
+
+  <!-- todo remove these changes, added for just to avoid compile error before rc versions. -->
+
+  <attr name="buttonStyleLink">?attr/buttonStyleTertiary</attr>
+  <attr name="colorSuccess">#000000</attr>
+</resources>

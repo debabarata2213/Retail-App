@@ -1,0 +1,66 @@
+name: Firebase Deploy Action
+description: Build APK and upload it to Firebase App Distribution.
+inputs:
+  firebase-service-account-content:
+    description: 'Firebase Service Account JSON'
+    required: true
+  firebase-service-account-path:
+    description: 'Firebase Service Account output path. Path will be used as temporary output path.'
+    required: true
+  app_module:
+    description: "Application module"
+    required: true
+  app_sign_key_alias:
+    description: "Signing key Alias"
+    required: true
+  app_sign_key_password:
+    description: "Signing key password"
+    required: true
+  app_sign_store_password:
+    description: "keystore signing password"
+    required: true
+  cache_bundler:
+    description: "Bundle cache"
+    required: true
+  baas_bb_artifactory_android_username:
+    description: "BB Android Username"
+    required: true
+  baas_bb_artifactory_android_password:
+    description: "BB Android Password"
+    required: true
+  environment:
+    description: "Environment"
+    required: true
+runs:
+  using: "composite"
+  steps:
+
+    - name: Set up Ruby
+      uses: ruby/setup-ruby@v1
+      with:
+        ruby-version: '3.1'  # Specify the Ruby version you need
+
+    - name: Install dependencies with Bundler
+      run: |
+        gem install bundler
+        bundle install
+      shell: bash
+
+    - name: Build and distribute APK
+      uses: maierj/fastlane-action@v1.4.0
+      env:
+        APP_SIGN_KEY_ALIAS: ${{ inputs.app_sign_key_alias }}
+        APP_SIGN_KEY_PASSWORD: ${{ inputs.app_sign_key_password }}
+        APP_SIGN_STORE_PASSWORD: ${{ inputs.app_sign_store_password }}
+        GITHUB_RUN_ID: ${{ inputs.github_run_id }}
+        BAAS_BB_ARTIFACTORY_ANDROID_USERNAME: ${{ inputs.baas_bb_artifactory_android_username }}
+        BAAS_BB_ARTIFACTORY_ANDROID_PASSWORD: ${{ inputs.baas_bb_artifactory_android_password }}
+        APP_VERSION_CODE: ${{ inputs.app_version_code }}
+        APP_MODULE: ${{ inputs.app_module }}
+        SERVICE_CREDENTIALS_FILE: ${{ inputs.firebase-service-account-path }}
+        PRODUCT_FLAVOR: ${{ inputs.environment }}
+      with:
+        lane: firebase_distribution
+        options: ${{ format('{ "conf":"{0}"', inputs.environment) }}
+        skip-tracking: false
+        bundle-install-path: ${{ inputs.cache_bundler }}

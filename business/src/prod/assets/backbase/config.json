@@ -1,0 +1,30 @@
+{
+  "development": {
+    "debugEnable": false,
+    "allowUntrustedCertificates": false
+  },
+  "backbase": {
+    "serverURL": "https://app.bus-stable.reference.azure.backbaseservices.com",
+    "experience": "",
+    "localModelPath": "$(contextRoot)/model.json",
+    "version": "6.2.3.1",
+    "identity": {
+      "baseURL": "https://identity.bus-stable.reference.azure.backbaseservices.com",
+      "clientId": "mobile-client",
+      "realm": "customer",
+      "applicationKey": "business"
+    }
+  },
+  "custom": {
+    "default-http-headers": {
+      "X-REFERENCE-BAAS": "reference-bus-stable-0fd11c54-0121-40e1-adbf-75bacb3cbbc4"
+    }
+  },
+  "security": {
+    "sslPinning": {
+      "domainExceptions": [
+        "*"
+      ]
+    }
+  }
+}

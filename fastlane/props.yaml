@@ -1,0 +1,86 @@
+artifactsRepoUrl: https://repo.backbase.com/android
+artifactsRetailRepoUrl: https://repo.backbase.com/android-retail
+artifactsIdentityRepoUrl: https://repo.backbase.com/android-identity
+artifactsDesignRepoUrl: https://repo.backbase.com/design-android
+artifactsBusinessRepoUrl: https://repo.backbase.com/android-business
+artifactsEngagementChannelsRepoUrl: https://repo.backbase.com/android-engagement-channels
+artifactsMobileNotificationsRepoUrl: https://repo.backbase.com/android-mobile-notifications
+configurations:
+  develop:
+    version_name: "2025.07"
+    version_code: 3
+    app_identifier: com.backbase.android.app
+    app_name: Banking App
+    retail_firebase_app_id: 1:998872685603:android:3efac6dca8cbb59043a596
+    business_firebase_app_id: 1:998872685603:android:f49f9647cd12382743a596
+    task_build: assembleDevRelease
+    task_unittest: testDevDebugUnitTest
+    task_uiTest_retail: retail:connectedDevDebugAndroidTest
+    task_uiTest_business: business:connectedDevDebugAndroidTest
+  stg:
+    version_name: "2025.07"
+    version_code: 3
+    app_identifier: com.backbase.android.app
+    app_name: Banking App
+    retail_firebase_app_id: 1:998872685603:android:7cf8af3e9f63845143a596
+    business_firebase_app_id: 1:998872685603:android:87620dd172b512f243a596
+    task_build: assembleStgRelease
+    task_unittest: testStgDebugUnitTest
+    task_uiTest_retail: retail:connectedStgDebugAndroidTest
+    task_uiTest_business: business:connectedStgDebugAndroidTest
+  prod:
+    version_name: "2025.07"
+    version_code: 3
+    app_identifier: com.backbase.android.app
+    app_name: Banking App
+    retail_firebase_app_id: 1:998872685603:android:94787be92446791243a596
+    business_firebase_app_id: 1:998872685603:android:ee8cfa04777b55e743a596
+    task_build: assembleProdRelease
+    task_unittest: testProdDebugUnitTest
+    task_uiTest_retail: retail:connectedProdDebugAndroidTest
+    task_uiTest_business: business:connectedProdDebugAndroidTest
+  integration:
+    version_name: "2025.07"
+    version_code: 3
+    app_identifier: com.backbase.android.app
+    app_name: Banking App
+    retail_firebase_app_id: 1:998872685603:android:3efac6dca8cbb59043a596
+    business_firebase_app_id: 1:998872685603:android:f49f9647cd12382743a596
+    task_build: assembleDevRelease
+    task_unittest: testIntegrationDebugUnitTest
+    task_uiTest_retail: retail:connectedIntegrationDebugAndroidTest
+    task_uiTest_business: business:connectedIntegrationDebugAndroidTest
+  1rtDev:
+    version_name: "2025.07"
+    version_code: 3
+    app_identifier: com.backbase.android.app
+    app_name: Banking App
+    retail_firebase_app_id: 1:998872685603:android:3efac6dca8cbb59043a596
+    business_firebase_app_id: 1:998872685603:android:f49f9647cd12382743a596
+    task_build: assembleDevRelease
+    task_unittest: test1rtDevDebugUnitTest
+    task_uiTest_retail: retail:connected1rtDevDebugAndroidTest
+    task_uiTest_business: business:connected1rtDevDebugAndroidTest
+  1rtStg:
+    version_name: "2025.07"
+    version_code: 3
+    app_identifier: com.backbase.android.app
+    app_name: Banking App
+    retail_firebase_app_id: 1:998872685603:android:7cf8af3e9f63845143a596
+    business_firebase_app_id: 1:998872685603:android:87620dd172b512f243a596
+    task_build: assembleStgRelease
+    task_unittest: test1rtStgDebugUnitTest
+    task_uiTest_retail: retail:connected1rtStgDebugAndroidTest
+    task_uiTest_business: business:connected1rtStgDebugAndroidTest
+  1rtProd:
+    version_name: "2025.07"
+    version_code: 3
+    app_identifier: com.backbase.android.app
+    app_name: Banking App
+    app_center_name: model-bank-app-android
+    retail_firebase_app_id: 1:998872685603:android:94787be92446791243a596
+    business_firebase_app_id: 1:998872685603:android:ee8cfa04777b55e743a596
+    task_build: assembleProdRelease
+    task_unittest: test1rtProdDebugUnitTest
+    task_uiTest_retail: retail:connected1rtProdDebugAndroidTest
+    task_uiTest_business: business:connected1rtProdDebugAndroidTest

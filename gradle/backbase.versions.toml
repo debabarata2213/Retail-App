@@ -1,0 +1,693 @@
+[versions]
+## A
+accounts-transactions = "7.1.0"
+accounts-statements = "7.0.0"
+accounts-statements-client = "1.1.0"
+access-control-client-entitlements-use-case = "8.0.0"
+address-autocomplete-client = "1.0.0"
+arrangements-client = "1.3.1"
+arrangements-manager = "1.0.1"
+authentication-journey = "9.0.0"
+app-updater = "5.0.0"
+appointments-journey = "3.0.1"
+approvals-dashboard-journey = "2.0.0"
+approvals-client = "1.2.0"
+app-rating = "2.0.2"
+
+## B
+banners-usecase = "6.0.0"
+bb-mobile-plugin = "4.0.4"
+beneficiary-validation-client = "1.0.0"
+bill-pay-sso-journey = "5.0.0"
+bank-calender-client = "1.0.0"
+batches-client = "2.0.1"
+business-manage-batches-journey = "5.0.0"
+business-manage-payments-journey = { strictly = "[9.0.0, 9.1.0[" }
+beneficiary-validation-api-v2 = "1.0.0"
+
+## C
+card-manager-api = "1.1.0"
+cards-management-journey = "7.0.0"
+carousel-banner = "3.1.1"
+
+clients-paymentorderv2-client3 = "1.2.0"
+clients-approval-client2 = "1.2.0"
+credit-score-journey = "5.0.0"
+contacts-manager-journey = { strictly = "[8.0.0, 8.1.0[" }
+contact-manager-api-v2 = "1.1.0"
+contacts-client = "1.4.0"
+contacts-client-gen2 = "1.4.0"
+content-card-client = "1.1.0"
+
+## D
+dashboard-client = "1.1.0"
+dashboard-journey = "5.3.0"
+design-system = "8.1.0"
+di-dashboard="1.0.1"
+digital-investing-client = "2.0.13"
+digital-investing-journey = "3.1.0"
+direct-deposit-switch-journey = "3.0.0"
+
+## E
+engagement-api-client = "1.0.0"
+experience-manager-journey = "2.0.0"
+external-account-aggregator-api = "1.0.0"
+
+## F
+feature-filter-use-case = "8.0.0"
+financial-insights-journey = "6.0.0"
+financial-institution-manager-client = "1.0.0"
+flow-selector = "4.0.0"
+flow-about-you = "3.1.1"
+flow-done = "4.1.1"
+flow-identity-verification = "6.4.0"
+flow-product-selector = "2.2.1"
+flow-questionnaire = "2.8.0"
+flow-testing = "2.0.2"
+flow-terns-and-conditions = "0.0.3"
+flow-walkthrough = "3.1.1"
+
+## G
+gen-access-control-client = "1.1.0"
+gen-arrangements-client = "1.2.0"
+google-code-scanner = "16.1.0"
+
+## H
+households-journey = "2.0.0"
+
+
+## J
+journey-test = "7.0.0"
+
+## K
+kakao = "3.6.0"
+
+## L
+loan-client = "1.0.0"
+locale-selector-journey = "8.0.1"
+
+## M
+messages-journey = "9.1.0"
+more-menu-journey = "8.0.1"
+
+## N
+notifications-journey = "9.1.1"
+
+## O
+omnipayments-journey = "9.0.0"
+
+## P
+paging = { strictly = "3.2.1" }
+payment-journey = "9.0.0"
+payment-order-a2a-client = "1.0.0"
+payment-order-client = "1.0.1"
+payment-order-api-v3 = "1.2.0"
+payment-order-options-client = "1.0.0"
+places-journey = "6.0.1"
+pockets-journey = "7.0.0"
+push-notifications = "7.0.0"  #It refers the smart-banking repo.
+payment-order-a2a-api-v1 = "1.0.0"
+
+## R
+rdc-journey = "8.0.0"
+rdh-journey = "6.0.0"
+rtc-journey = "6.0.0"
+
+## S
+self-enrollment-journey = "6.0.0"
+
+## T
+transaction-category-client = "2.0.2"
+transaction-category-client-v2 = "1.1.0"
+transactions-client = "2.7.0"
+transactions-client-v3 = "1.0.0"
+
+## U
+user-manager-client = "1.0.0"
+user-manager-client-gen1 = "1.0.0"
+upcoming-payments-journey = "8.0.0"
+user-profile-journey = "8.0.0"
+
+## W
+workspaces-journey = "9.0.0"
+
+[libraries]
+## A
+accounts-transactions = { group = "com.backbase.android.retail.journey", name = "accounts-and-transactions-journey", version.ref = "accounts-transactions" }
+accounts-transactions-interop-statements = { group = "com.backbase.android.retail.journey", name = "accounts-and-transactions-interop-account-statements", version.ref = "accounts-transactions" }
+transactions-client-v3 = { group = "com.backbase.android.clients", name = "transactions-api-v3", version.ref = "transactions-client-v3" }
+accounts-statements = { group = "com.backbase.android.retail.journey", name = "account-statements-journey", version.ref = "accounts-statements" }
+accounts-statements-client = { group = "com.backbase.android.clients", name = "account-statements-api-v2", version.ref = "accounts-statements-client" }
+accounts-statements-usecase = { group = "com.backbase.android.retail.journey", name = "gen-account-statements-client-2-account-statements-use-case", version.ref = "accounts-statements" }
+accounts-usecase = { group = "com.backbase.android.retail.journey", name = "gen-arrangements-client-2-accounts-use-case", version.ref = "accounts-transactions" }
+access-control-client-entitlements-use-case = { group = "com.backbase.android.retail.feature_filter", name = "accesscontrol-client-2-entitlements-use-case", version.ref = "access-control-client-entitlements-use-case" }
+address-autocomplete-client = { group = "com.backbase.android.clients", name = "gen2-addressautocomplete-client-1", version.ref = "address-autocomplete-client" }
+address-autocomplete-usecase = { group = "com.backbase.android.identity.journey", name = "address-autocomplete-userprofile-use-case", version.ref = "user-profile-journey" }
+arrangements-client = { group = "com.backbase.android.clients", name = "gen-arrangement-client-2", version.ref = "arrangements-client" }
+arrangements-manager-v2 = { group = "com.backbase.android.clients", name = "arrangement-manager-api-v2", version.ref = "arrangements-manager" }
+authentication-journey = { group = "com.backbase.android.identity.journey", name = "authentication-journey", version.ref = "authentication-journey" }
+authentication-journey-fake = { group = "com.backbase.android.identity.journey", name = "authentication-journey-fake", version.ref = "authentication-journey" }
+authentication-use-case = { group = "com.backbase.android.identity.journey", name = "identity-auth-client-1-authentication-use-case", version.ref = "authentication-journey" }
+app-updater = { group = "com.backbase.android.sdk", name = "app-updater-sdk", version.ref = "app-updater" }
+appointments-journey = { group = "com.backbase.android.retail.journey", name = "appointments-journey", version.ref = "appointments-journey" }
+appointments-usecase = { group = "com.backbase.android.retail.journey", name = "gen2-appointments-client-1-use-case", version.ref = "appointments-journey" }
+approvals-client = { group = "com.backbase.android.clients", name = "approval-api-v2", version.ref = "approvals-client" }
+approvals-dashboard-journey = { group = "com.backbase.android.business.journey", name = "approvals-dashboard-journey", version.ref = "approvals-dashboard-journey" }
+approvals-dashboard-approvals-use-case = { group = "com.backbase.android.business.journey.approvals-dashboard-journey", name = "approval-client-2-approvals-use-case", version.ref = "approvals-dashboard-journey" }
+app-rating-review = { group = "com.google.android.play", name = "review", version.ref = "app-rating" }
+app-rating-review-ktx = { group = "com.google.android.play", name = "review-ktx", version.ref = "app-rating" }
+
+## B
+banners-usecase = { group = "com.backbase.engagementchannels", name = "gen-2-engagements-client-1-banners-usecase", version.ref = "banners-usecase" }
+bill-pay-sso-journey = { group = "com.backbase.android.retail.journey", name = "retail-bill-pay-sso-journey", version.ref = "bill-pay-sso-journey" }
+bill-pay-sso-usecase = { group = "com.backbase.android.retail.journey", name = "gen-billpay-integrator-client-bill-pay-sso-use-case", version.ref = "bill-pay-sso-journey" }
+beneficiary-validation-client = { group = "com.backbase.android.clients", name = "gen2-beneficiaryvalidation-client-2", version.ref = "beneficiary-validation-client" }
+bank-calender-client = { group = "com.backbase.android.clients", name = "bank-calendar-api-v1", version.ref = "bank-calender-client" }
+batches-client = { group = "com.backbase.android.clients", name = "payment-batch-api-v2", version.ref = "batches-client" }
+business-manage-batches-journey = { group = "com.backbase.android.business.journey", name = "business-batches-journey", version.ref = "business-manage-batches-journey" }
+business-manage-batches-use-case = { group = "com.backbase.android.business.journey.business-batches-journey", name = "business-batches-client-2-use-case", version.ref = "business-manage-batches-journey" }
+business-manage-batches-approval-use-case = { group = "com.backbase.android.business.journey.business-batches-journey", name = "approval-client-2-batch-approvals-use-case", version.ref = "business-manage-batches-journey" }
+business-manage-payments-journey = { group = "com.backbase.android.business.journey", name = "manage-payments-journey", version.ref = "business-manage-payments-journey" }
+business-manage-payments-payment-orders-use-case = { group = "com.backbase.android.business.journey.manage-payments-journey", name = "payment-orders-client-3-payment-orders-use-case", version.ref = "business-manage-payments-journey" }
+business-manage-payments-approvals-use-case = { group = "com.backbase.android.business.journey.manage-payments-journey", name = "approval-client-2-approvals-use-case", version.ref = "business-manage-payments-journey" }
+beneficiary-validation-api-v2 = {group = "com.backbase.android.clients", name = "beneficiary-validation-api-v2", version.ref = "beneficiary-validation-api-v2" }
+
+## C
+card-manager-api = { group = "com.backbase.android.clients", name = "card-manager-api-v2", version.ref = "card-manager-api" }
+cards-entrust-wallet-use-case = { group = "com.backbase.android.retail.journey", name = "entrust-wallet-use-case", version.ref = "cards-management-journey" }
+cards-management-journey = { group = "com.backbase.android.retail.journey", name = "cards-management-journey", version.ref = "cards-management-journey" }
+cards-management-use-case = { group = "com.backbase.android.retail.journey", name = "gen-cards-client-2-cards-management-use-case", version.ref = "cards-management-journey" }
+cards-product-use-case = { group = "com.backbase.android.retail.journey", name = "gen-2-cards-client-2-card-products-use-case", version.ref = "cards-management-journey" }
+cards-travel-notice-use-case = { group = "com.backbase.android.retail.journey", name = "gen-cards-client-2-travel-notice-use-case", version.ref = "cards-management-journey" }
+cards-user-manager-use-case = { group = "com.backbase.android.retail.journey", name = "gen-usermanager-client-2-user-use-case", version.ref = "cards-management-journey" }
+carousel-banner = { group = "com.backbase.engagementchannels", name = "banners-carousel", version.ref = "carousel-banner" }
+carousel-engagement-creatives-usecase = { group = "com.backbase.engagementchannels", name = "gen-2-engagement-client-1-creatives-usecase", version.ref = "carousel-banner" }
+carousel-content-card-creatives-usecase = { group = "com.backbase.engagementchannels", name = "content-card-client-1-creatives-usecase", version.ref = "carousel-banner" }
+carousel-banner-interactions-usecase = { group = "com.backbase.engagementchannels", name = "gen-2-metric-client-1-interactions-usecase", version.ref = "carousel-banner" }
+clients-gen2-paymentorderv2-client3 = { group = "com.backbase.android.clients", name = "gen2-paymentorderv2-client-3", version.ref = "clients-paymentorderv2-client3" }
+clients-gen2-approval-client2 = { group = "com.backbase.android.clients", name = "gen2-approval-client-2", version.ref = "clients-approval-client2" }
+credit-score-journey = { group = "com.backbase.android.retail.journey", name = "credit-score-journey", version.ref = "credit-score-journey" }
+credit-score-use-case = { group = "com.backbase.android.retail.journey", name = "gen2-credit-score-client-1-credit-score-use-case", version.ref = "credit-score-journey" }
+contacts-manager-journey = { group = "com.backbase.android.business.journey", name = "contacts-manager-journey", version.ref = "contacts-manager-journey" }
+contacts-manager-use-case = { group = "com.backbase.android.business.journey.contacts-manager-journey", name = "contactsmanager-client-2-contacts-use-case", version.ref = "contacts-manager-journey" }
+contact-manager-api-v2 = { group = "com.backbase.android.clients", name = "contact-manager-api-v2", version.ref = "contact-manager-api-v2" }
+contacts-client = { group = "com.backbase.android.clients", name = "gen-contactmanager-client-2", version.ref = "contacts-client" }
+contacts-client-gen2 = { group = "com.backbase.android.clients", name = "gen2-contactmanager-client-2", version.ref = "contacts-client-gen2" }
+content-card-client = { group = "com.backbase.android.clients", name = "content-card-api-v1", version.ref = "content-card-client" }
+
+## D
+dashboard-client = { group = "com.backbase.android.clients", name = "DashboardApiV1", version.ref = "dashboard-client" }
+dashboard-journey = { group = "com.backbase.android.common.journey", name = "dashboard-journey", version.ref = "dashboard-journey" }
+dashboard-use-case = { group = "com.backbase.android.common.journey.dashboard-journey", name = "dashboard-client-1-dashboard-use-case", version.ref = "dashboard-journey" }
+di-dashboard-journey = { group = "com.backbase.android.wealth.journey", name = "wealth-digital-investing-dashboard-journey", version.ref = "di-dashboard" }
+di-dashboard-usecase = { group = "com.backbase.android.wealth.journey", name = "gen-digital-investing-dashboard-use-case", version.ref = "di-dashboard" }
+digital-investing-client = { group = "com.backbase.android.clients", name = "investment-api-v2", version.ref = "digital-investing-client" }
+digital-investing-journey = { group = "com.backbase.android.wealth.journey", name = "wealth-digital-investing-journey", version.ref = "digital-investing-journey" }
+digiral-investing-usecase = { group = "com.backbase.android.wealth.journey", name = "gen-digital-investing-use-case", version.ref = "digital-investing-journey" }
+direct-deposit-switch-journey = { group = "com.backbase.android.retail.journey", name = "direct-deposit-switch-journey", version.ref = "direct-deposit-switch-journey" }
+direct-deposit-switch-usecase = { group = "com.backbase.android.retail.journey", name = "gen2-directdepositswitch-client-use-case", version.ref = "direct-deposit-switch-journey" }
+direct-deposit-switch-provider = { group = "com.backbase.android.retail.journey", name = "direct-deposit-switch-provider", version.ref = "direct-deposit-switch-journey" }
+
+## E
+engagement-api-client = { group = "com.backbase.android.clients", name = "engagements-api-v1", version.ref = "engagement-api-client" }
+experience-manager-journey = { group = "com.backbase.android.retail.journey", name = "experience-manager-journey", version.ref = "experience-manager-journey" }
+experience-manager-usecase = { group = "com.backbase.android.retail.journey", name = "gen2-experience-manager-client-1-use-case", version.ref = "experience-manager-journey" }
+external-account-aggregator-api = { group = "com.backbase.android.clients", name = "external-account-aggregator-api-v1", version.ref = "external-account-aggregator-api" }
+external-account-aggregator-usecase = { group = "com.backbase.android.retail.journey", name = "gen-external-account-aggregation-client-1-use-case", version.ref = "accounts-transactions" }
+
+## F
+feature-filter-use-case = { group = "com.backbase.android.retail.feature_filter", name = "feature-filter-use-case", version.ref = "feature-filter-use-case" }
+financial-insights-journey = { group = "com.backbase.android.retail.journey", name = "financial-insights-journey", version.ref = "financial-insights-journey" }
+financial-insights-use-case = { group = "com.backbase.android.retail.journey", name = "gen-2-income-expense-analyzer-client-1-use-case", version.ref = "financial-insights-journey" }
+financial-insights-budgets-use-case = { group = "com.backbase.android.retail.journey", name = "gen-2-budgets-client-3-use-case", version.ref = "financial-insights-journey" }
+financial-insights-transaction-categories-use-case = { group = "com.backbase.android.retail.journey", name = "gen-2-transaction-client-2-use-case", version.ref = "financial-insights-journey" }
+financial-insights-arragements-use-case = { group = "com.backbase.android.retail.journey", name = "gen-2-arrangements-client-2-insights-arrangements-use-case", version.ref = "financial-insights-journey" }
+financial-institution-manager-client = { group = "com.backbase.android.clients", name = "financial-institution-manager-api-v1", version.ref = "financial-institution-manager-client" }
+financial-institutions-usecase = { group = "com.backbase.android.retail.journey", name = "gen-financial-institutions-1-use-case", version.ref = "accounts-transactions" }
+flow-selector = { group = "com.backbase.android.flow.selector", name = "flow-selector-android", version.ref = "flow-selector" }
+flow-about-you = { group = "com.backbase.android.flow.aboutyou", name = "about-you-journey", version.ref = "flow-about-you" }
+flow-done = { group = "com.backbase.android.flow.done", name = "done-journey", version.ref = "flow-done" }
+flow-identity-verification = { group = "com.backbase.android.flow.identityverification", name = "identity-verification-journey", version.ref = "flow-identity-verification" }
+flow-product-selector = { group = "com.backbase.android.flow.productselector", name = "product-selection-journey", version.ref = "flow-product-selector" }
+flow-questionnaire = { group = "com.backbase.android.flow.questionnaire", name = "questionnaire-journey", version.ref = "flow-questionnaire" }
+flow-testing = { group = "com.backbase.android.flow.testing", name = "flow-common-ui-testing", version.ref = "flow-testing" }
+flow-terns-and-conditions = { group = "com.backbase.android.flow.fb_terms_and_conditions", name = "fb-terms-and-conditions", version.ref = "flow-terns-and-conditions" }
+flow-walkthrough = { group = "com.backbase.android.flow.walkthrough", name = "walkthrough-journey", version.ref = "flow-walkthrough" }
+
+
+## G
+gen-access-control-client = { group = "com.backbase.android.clients", name = "gen2-accesscontrol-client-3", version.ref = "gen-access-control-client" }
+gen-arrangements-client = { group = "com.backbase.android.clients", name = "gen2-arrangement-client-2", version.ref = "gen-arrangements-client" }
+google-play-services-code-scanner = { group = "com.google.android.gms", name = "play-services-code-scanner", version.ref = "google-code-scanner" }
+
+
+## H
+households-journey = { group = "com.backbase.android.retail.journey", name = "households-journey", version.ref = "households-journey" }
+households-use-case = { group = "com.backbase.android.retail.journey", name = "gen3-household-manager-client-v1-use-case", version.ref = "households-journey" }
+
+## I
+identity-management-usecase = { group = "com.backbase.android.identity.journey", name = "identity-management-userprofile-use-case", version.ref = "user-profile-journey" }
+
+## J
+
+## K
+kakao = { group = "io.github.kakaocup", name = "kakao", version.ref = "kakao" }
+
+## L
+loan-details-usecase = { group = "com.backbase.android.retail.journey", name = "gen-loans-client-1-loans-use-case", version.ref = "accounts-transactions" }
+loan-client = { group = "com.backbase.android.clients", name = "loan-api-v1", version.ref = "loan-client" }
+locale-selector-journey = { group = "com.backbase.android.retail.journey", name = "locale-selector-journey", version.ref = "locale-selector-journey" }
+locale-selector-usecase = { group = "com.backbase.android.retail.journey", name = "persistent-locale-selector-use-case", version.ref = "locale-selector-journey" }
+
+## M
+marketing-preferences-use-case = { group = "com.backbase.engagementchannels", name = "engagement-client-1-marketing-preferences-use-case", version.ref = "notifications-journey" }
+messages-journey = { group = "com.backbase.engagementchannels", name = "messages-journey", version.ref = "messages-journey" }
+messages-usecase = { group = "com.backbase.engagementchannels", name = "gen2-message-client-5-messages-use-case", version.ref = "messages-journey" }
+messages-metric-usecase = { group = "com.backbase.engagementchannels", name = "gen-2-metric-client-1-messages-metric-use-case", version.ref = "messages-journey" }
+more-menu-journey = { group = "com.backbase.android.retail.journey", name = "more-journey", version.ref = "more-menu-journey" }
+
+## N
+notifications-journey = { group = "com.backbase.engagementchannels", name = "notifications-journey", version.ref = "notifications-journey" }
+notifications-use-case = { group = "com.backbase.engagementchannels", name = "gen2-notification-client-3-notifications-use-case", version.ref = "notifications-journey" }
+notifications-account-use-case = { group = "com.backbase.engagementchannels", name = "gen-2-arrangements-client-2-accounts-use-case", version.ref = "notifications-journey" }
+notifications-settings-use-case = { group = "com.backbase.engagementchannels", name = "gen-2-engagements-client-1-notification-settings-usecase", version.ref = "notifications-journey" }
+
+## O
+omnipayments-journey = { group = "com.backbase.android.business.journey", name = "omni-payments-journey", version.ref = "omnipayments-journey" }
+omnipayments-arrangement-usecase = { group = "com.backbase.android.business.journey.omni-payments-journey", name = "arrangements-client-3-arrangements-use-case", version.ref = "omnipayments-journey" }
+omnipayments-bankcalendar-usecase = { group = "com.backbase.android.business.journey.omni-payments-journey", name = "bank-calendar-client-1-bank-calendar-use-case", version.ref = "omnipayments-journey" }
+omnipayments-contacts-usecase = { group = "com.backbase.android.business.journey.omni-payments-journey", name = "contactmanager-client-2-contacts-use-case", version.ref = "omnipayments-journey" }
+omnipayments-paymentorderoptions-usecase = { group = "com.backbase.android.business.journey.omni-payments-journey", name = "paymentorderoptions-client-v1-paymentorderoptions-use-case", version.ref = "omnipayments-journey" }
+omnipayments-paymentorder-usecase = { group = "com.backbase.android.business.journey.omni-payments-journey", name = "payment-orders-client-3-payment-orders-use-case", version.ref = "omnipayments-journey" }
+
+
+## P
+paging-common = { group = "androidx.paging", name = "paging-common", version.ref = "paging" }
+paging-runtime = { group = "androidx.paging", name = "paging-runtime", version.ref = "paging" }
+payment-journey = { group = "com.backbase.android.retail.journey", name = "payments-journey", version.ref = "payment-journey" }
+payment-usecase = { group = "com.backbase.android.retail.journey", name = "gen2-paymentorder-client-3-payments-use-case", version.ref = "payment-journey" }
+payment-accounts-usecase = { group = "com.backbase.android.retail.journey", name = "gen-arrangements-client-2-payments-use-case", version.ref = "payment-journey" }
+payment-beneficiary-usecase = { group = "com.backbase.android.retail.journey", name = "gen2-beneficiary-validation-client-2-use-case", version.ref = "payment-journey" }
+payment-external-accounts-usecase = { group = "com.backbase.android.retail.journey", name = "gen-paymentordera2a-client-1-accounts-use-case", version.ref = "payment-journey" }
+payment-contacts-usecase = { group = "com.backbase.android.retail.journey", name = "gen-contactmanager-client-2-payments-use-case", version.ref = "payment-journey" }
+payment-order-a2a-client = { group = "com.backbase.android.clients", name = "gen2-paymentordera2a-client-1", version.ref = "payment-order-a2a-client" }
+payment-order-client = { group = "com.backbase.android.clients", name = "gen2-paymentorder-client-3", version.ref = "payment-order-client" }
+payment-order-api-v3 = { group = "com.backbase.android.clients", name = "payment-order-api-v3", version.ref = "payment-order-api-v3" }
+payment-order-a2a-api-v1 = {group = "com.backbase.android.clients", name = "payment-order-a2a-api-v1", version.ref = "payment-order-a2a-api-v1" }
+payment-order-options-client = { group = "com.backbase.android.clients", name = "payment-order-options-api-v1", version.ref = "payment-order-options-client" }
+places-journey = { group = "com.backbase.android.retail.journey", name = "places-journey", version.ref = "places-journey" }
+places-usecase = { group = "com.backbase.android.retail.journey", name = "gen-placemanager-client-2-places-use-case", version.ref = "places-journey" }
+pockets-arrangements-usecase = { group = "com.backbase.android.retail.journey", name = "gen-2-arrangements-client-2-arrangements-use-case", version.ref = "pockets-journey" }
+pockets-journey = { group = "com.backbase.android.retail.journey", name = "pockets-journey", version.ref = "pockets-journey" }
+pockets-payments-usecase = { group = "com.backbase.android.retail.journey", name = "gen2-pockets-paymentorder-client-3-payment-service-use-case", version.ref = "pockets-journey" }
+pockets-transactions-usecase = { group = "com.backbase.android.retail.journey", name = "gen-2-transactions-client-2-pockets-transactions-use-case", version.ref = "pockets-journey" }
+pockets-usecase = { group = "com.backbase.android.retail.journey", name = "gen-pockets-client-2-pockets-use-case", version.ref = "pockets-journey" }
+push-notifications-core = { group = "com.backbase.mobilenotifications", name = "core", version.ref = "push-notifications" }
+push-notifications-presentation = { group = "com.backbase.mobilenotifications", name = "presentation", version.ref = "push-notifications" }
+push-notifications-firebase = { group = "com.backbase.mobilenotifications", name = "firebase", version.ref = "push-notifications" }
+push-notifications-interaction-usecase = { group = "com.backbase.mobilenotifications", name = "gen-2-metric-client-1-push-notification-interactions-usecase", version.ref = "push-notifications" }
+
+## O
+overlays = { group = "com.backbase.engagementchannels", name = "overlays", version.ref = "carousel-banner" }
+overlays-usecase = { group = "com.backbase.engagementchannels", name = "content-card-client-1-overlays-usecase", version.ref = "carousel-banner" }
+
+## R
+rdc-journey = { group = "com.backbase.android.retail.journey", name = "remote-deposit-capture-journey", version.ref = "rdc-journey" }
+rdc-journey-misnap-action = { group = "com.backbase.android.retail.journey", name = "remotedepositcapture-misnap-image-capture-action", version.ref = "rdc-journey" }
+rdc-journey-usecase = { group = "com.backbase.android.retail.journey", name = "gen-remotedepositcapturer-client-2-use-case", version.ref = "rdc-journey" }
+rdh-journey = { group = "com.backbase.android.retail.journey", name = "remote-deposit-history-journey", version.ref = "rdh-journey" }
+rdh-journey-usecase = { group = "com.backbase.android.retail.journey", name = "gen-remotedepositcapturer-client-2-history-use-case", version.ref = "rdh-journey" }
+rtc-journey = { group = "com.backbase.android.retail.journey", name = "rtc-journey", version.ref = "rtc-journey" }
+rtc-conversation-usecase = { group = "com.backbase.android.retail.journey", name = "gen2-rtc-client-1-rtc-use-case", version.ref = "rtc-journey" }
+rtc-conversation-sdk-usecase = { group = "com.backbase.android.retail.journey", name = "gen2-rtc-conversation-sdk-use-case", version.ref = "rtc-journey" }
+
+## S
+self-enrollment-journey = { group = "com.backbase.android.identity.journey", name = "identity-self-enrollment-journey-android", version.ref = "self-enrollment-journey" }
+
+## T
+transaction-category-client = { group = "com.backbase.android.clients", name = "gen2-transactioncategorycollector-client-2", version.ref = "transaction-category-client" }
+transaction-category-client-v2 = { group = "com.backbase.android.clients", name = "transaction-category-collector-api-v2", version.ref = "transaction-category-client-v2" }
+transactions-client = { group = "com.backbase.android.clients", name = "gen2-transactions-client-2", version.ref = "transactions-client" }
+transactions-usecase = { group = "com.backbase.android.retail.journey", name = "gen-transaction-client-2-transactions-use-case", version.ref = "accounts-transactions" }
+transaction-category-usecase = { group = "com.backbase.android.retail.journey", name = "gen-2-transaction-category-client-2-use-case", version.ref = "accounts-transactions" }
+
+## U
+unread-notifications-usecase = { group = "com.backbase.engagementchannels", name = "gen-2-notification-client-3-unread-notifications-use-case", version.ref = "notifications-journey" }
+user-manager-client = { group = "com.backbase.android.clients", name = "user-manager-api-v2", version.ref = "user-manager-client" }
+user-manager-client-gen1 = { group = "com.backbase.android.clients", name = "gen-usermanager-client-2", version.ref = "user-manager-client-gen1" }
+user-profile-journey = { group = "com.backbase.android.identity.journey", name = "user-profile-journey", version.ref = "user-profile-journey" }
+user-profile-usecase = { group = "com.backbase.android.identity.journey", name = "usermanager-userprofile-use-case", version.ref = "user-profile-journey" }
+upcoming-payments-journey = { group = "com.backbase.android.retail.journey", name = "upcoming-payments-journey", version.ref = "upcoming-payments-journey" }
+upcoming-payments-usecase = { group = "com.backbase.android.retail.journey", name = "gen2-paymentorder-client-3-upcoming-payments-use-case", version.ref = "upcoming-payments-journey" }
+
+## W
+workspaces-journey = { group = "com.backbase.android.business.journey", name = "workspaces-journey", version.ref = "workspaces-journey" }
+workspaces-use-case = { group = "com.backbase.android.business.journey.workspaces-journey", name = "accesscontrol-client-2-workspaces-use-case", version.ref = "workspaces-journey" }
+[plugins]
+## B
+base-android-app = { id = "com.backbase.android.application", version = "undefined" }
+mobile-plugin = { id = "common.gradle.plugin.bb-mobile", version.ref = "bb-mobile-plugin" }
+
+## S
+backbase-sonar = { id = "com.backbase.android.sonar", version = "undefined" }
+
+[bundles]
+## A
+# implementation(libs.bundles.accounts)
+accounts = [
+    "accounts-transactions",
+    "accounts-transactions-interop-statements",
+    "accounts-usecase",
+    "arrangements-client",
+    "arrangements-manager-v2",
+    "banners-usecase",
+    "external-account-aggregator-api",
+    "external-account-aggregator-usecase",
+    "financial-institution-manager-client",
+    "financial-institutions-usecase",
+    "loan-client",
+    "loan-details-usecase",
+    "transactions-client",
+    "transactions-client-v3",
+    "transactions-usecase",
+    "transaction-category-client-v2",
+    "transaction-category-usecase"
+]
+
+# implementation(libs.bundles.account.statements)
+account-statements = [
+    "accounts-statements",
+    "accounts-statements-client",
+    "accounts-statements-usecase",
+]
+
+# implementation(backbase.bundles.access.control.client)
+access-control-client = [
+    "access-control-client-entitlements-use-case",
+    "gen-access-control-client",
+]
+
+# implementation(backbase.bundles.appointments.journey)
+appointments-journey = [
+    "appointments-journey",
+    "appointments-usecase"
+]
+
+# implementation(backbase.bundles.arrangements.client.v2)
+arrangements-client-v2 = [
+    "gen-arrangements-client"
+]
+
+# implementation(backbase.bundles.authentication)
+authentication = [
+    "authentication-journey",
+    "authentication-use-case",
+]
+
+# implementation(backbase.bundles.approvals.dashboard.journey)
+approvals-dashboard-journey = [
+    "approvals-dashboard-journey",
+    "approvals-dashboard-approvals-use-case",
+    "approvals-client"
+]
+
+# implementation(backbase.bundles.app.rating)
+app-rating = [
+    "app-rating-review",
+    "app-rating-review-ktx"
+]
+
+## B
+# implementation(backbase.bundles.bill.pay)
+bill-pay = [
+    "bill-pay-sso-journey",
+    "bill-pay-sso-usecase",
+]
+
+business-batches-journey = [
+    "business-manage-batches-journey",
+    "business-manage-batches-use-case",
+    "business-manage-batches-approval-use-case",
+    "approvals-client",
+    "batches-client"
+]
+business-mpj-journey = [
+    "business-manage-payments-journey",
+    "business-manage-payments-payment-orders-use-case",
+    "business-manage-payments-approvals-use-case"
+]
+
+## C
+# implementation(backbase.bundles.cards.journey)
+cards-journey = [
+    "card-manager-api",
+    "cards-entrust-wallet-use-case",
+    "cards-management-journey",
+    "cards-management-use-case",
+    "cards-product-use-case",
+    "cards-travel-notice-use-case",
+    "cards-user-manager-use-case"
+]
+
+# implementation(backbase.bundles.carousel.banner)
+carousel-banner = [
+    "carousel-banner",
+    "carousel-engagement-creatives-usecase",
+    "carousel-content-card-creatives-usecase",
+    "content-card-client",
+    "carousel-banner-interactions-usecase",
+]
+
+
+# implementation(backbase.bundles.clients)
+clients = [
+    "clients-gen2-paymentorderv2-client3",
+    "clients-gen2-approval-client2"
+]
+
+# implementation(backbase.bundles.credit.score)
+credit-score = [
+    "credit-score-journey",
+    "credit-score-use-case"
+]
+
+# implementation(backbase.bundles.contacts)
+contacts = [
+    "contacts-manager-journey",
+    "contact-manager-api-v2",
+    "contacts-manager-use-case"
+]
+
+## D
+# implementation(backbase.bundles.dashboard)
+dashboard = [
+    "dashboard-client",
+    "dashboard-journey",
+    "dashboard-use-case",
+]
+
+# implementation(backbase.bundles.digital.investing)
+digital-investing = [
+    "digital-investing-client",
+    "digital-investing-journey",
+    "digiral-investing-usecase"
+]
+
+# implementation(backbase.bundles.di.dashboard)
+di-dashboard = [
+    "di-dashboard-journey",
+    "di-dashboard-usecase"
+]
+
+# implementation(backbase.bundles.direct.deposit.switch)
+direct-deposit-switch = [
+    "direct-deposit-switch-journey",
+    "direct-deposit-switch-provider",
+    "direct-deposit-switch-usecase",
+]
+
+## E
+# implementation(backbase.bundles.experience.manager)
+experience-manager = [
+    "experience-manager-journey",
+    "experience-manager-usecase",
+]
+
+## F
+# implementation(backbase.bundles.feature.filter)
+feature-filter = [
+    "feature-filter-use-case",
+]
+
+# implementation(backbase.bundles.flow)
+flow = [
+    "flow-selector"
+]
+
+# androidTestImplementation(backbase.bundles.flow.testing)
+flow-testing = [
+    "flow-about-you",
+    "flow-done",
+    "flow-identity-verification",
+    "flow-product-selector",
+    "flow-questionnaire",
+    "flow-testing",
+    "flow-terns-and-conditions",
+    "flow-walkthrough"
+]
+
+# implementation(backbase.bundles.financial.insights)
+financial-insights = [
+    "financial-insights-journey",
+    "financial-insights-use-case",
+    "financial-insights-budgets-use-case",
+    "financial-insights-transaction-categories-use-case",
+    "financial-insights-arragements-use-case",
+]
+
+# implementation(backbase.bundles.households)
+households = [
+    "households-journey",
+    "households-use-case"
+]
+
+## L
+# implementation(backbase.bundles.locale.selector)
+locale-selector = [
+    "locale-selector-journey",
+    "locale-selector-usecase",
+]
+
+## M
+# implementation(backbase.bundles.messages.journey)
+messages-journey = [
+    "messages-journey",
+    "messages-usecase",
+    "messages-metric-usecase"
+]
+
+# implementation(backbase.bundles.more)
+more = [
+    "more-menu-journey",
+]
+
+## N
+# implementation(backbase.bundles.notifications.journey)
+notifications-journey = [
+    "notifications-journey",
+    "notifications-use-case",
+    "notifications-account-use-case",
+    "notifications-settings-use-case",
+    "unread-notifications-usecase",
+    "marketing-preferences-use-case",
+    "engagement-api-client"
+]
+
+## O
+# implementation(backbase.bundles.business.omnipayments.journey)
+business-omnipayments-journey = [
+    "omnipayments-journey",
+    "payment-order-api-v3",
+    "payment-order-options-client",
+    "bank-calender-client",
+    "arrangements-manager-v2",
+    "contact-manager-api-v2",
+    "omnipayments-arrangement-usecase",
+    "omnipayments-bankcalendar-usecase",
+    "omnipayments-contacts-usecase",
+    "omnipayments-paymentorder-usecase",
+    "omnipayments-paymentorderoptions-usecase"
+]
+
+# implementation(backbase.bundles.overlays)
+overlays = [
+    "content-card-client",
+    "overlays",
+    "overlays-usecase",
+]
+
+## P
+# implementation(backbase.bundles.places)
+places = [
+    "places-journey",
+    "places-usecase",
+]
+
+# implementation(backbase.bundles.pockets)
+pockets = [
+    "pockets-arrangements-usecase",
+    "pockets-journey",
+    "pockets-payments-usecase",
+    "pockets-transactions-usecase",
+    "pockets-usecase",
+]
+
+# implementation(backbase.bundles.push.notifications)
+push-notifications = [
+    "push-notifications-core",
+    "push-notifications-firebase",
+    "push-notifications-interaction-usecase",
+    "push-notifications-presentation",
+]
+
+## R
+# implementation(backbase.bundles.rdc.journey)
+rdc-journey = [
+    "rdc-journey",
+    "rdc-journey-misnap-action",
+    "rdc-journey-usecase",
+]
+
+# implementation(backbase.bundles.rdh.journey)
+rdh-journey = [
+    "rdh-journey",
+    "rdh-journey-usecase",
+]
+
+# implementation(backbase.bundles.retail.payments)
+retail-payments = [
+    "payment-journey",
+    "payment-usecase",
+    "payment-accounts-usecase",
+    "payment-beneficiary-usecase",
+    "payment-external-accounts-usecase",
+    "payment-contacts-usecase",
+    "payment-order-a2a-client",
+    "payment-order-client",
+    "payment-order-api-v3",
+    "upcoming-payments-journey",
+    "upcoming-payments-usecase",
+    "beneficiary-validation-client",
+    "payment-order-a2a-api-v1",
+    "arrangements-manager-v2",
+    "contact-manager-api-v2",
+    "beneficiary-validation-api-v2",
+    "contacts-client-gen2"
+]
+
+# implementation(backbase.bundles.rtc.journey)
+rtc-journey = [
+    "rtc-journey",
+    "rtc-conversation-usecase",
+    "rtc-conversation-sdk-usecase",
+]
+
+## S
+
+## W
+# implementation(backbase.bundles.workspaces)
+workspaces = [
+    "workspaces-journey",
+    "workspaces-use-case",
+]
+
+## U
+
+# implementation(backbase.bundles.user.profile)
+user-profile = [
+    "address-autocomplete-client",
+    "address-autocomplete-usecase",
+    "identity-management-usecase",
+    "user-profile-journey",
+    "user-profile-usecase"
+]

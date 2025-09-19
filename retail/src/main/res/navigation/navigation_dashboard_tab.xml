@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/navigation_dashboard_tab"
+    app:startDestination="@id/dashboardJourney">
+
+    <fragment
+        android:id="@+id/dashboardJourney"
+        android:name="com.backbase.android.journey.dashboard.view.DashboardFragment"
+        tools:layout="@layout/bb_dashboard_journey_overview_screen">
+
+        <action
+            android:id="@+id/action_bb_dashboard_journey_dashboardFragment_to_dashboardIntroFragment"
+            app:destination="@id/dashboardIntroFragment" />
+        <action
+            android:id="@+id/action_bb_dashboard_journey_dashboardFragment_to_reorderTilesFragment"
+            app:destination="@+id/bb_dashboard_journey_reorderTilesFragment" />
+
+        <action
+            android:id="@+id/action_to_dashboard_to_workspaceSelector"
+            app:destination="@id/workspaces_selector"
+            app:popUpTo="@id/navigation_dashboard_tab"
+            app:popUpToInclusive="true" />
+
+        <action
+            android:id="@+id/action_dashboard_to_userProfileJourney"
+            app:destination="@id/userProfileJourney" />
+
+
+    </fragment>
+
+    <fragment
+        android:id="@+id/userProfileJourney"
+        android:name="com.backbase.android.identity.journey.userprofile.UserProfileJourney" />
+
+    <dialog
+        android:id="@+id/dashboardIntroFragment"
+        android:name="com.backbase.android.journey.dashboard.edit.view.EditDashboardIntroScreen"
+        android:label="DashboardIntroFragment">
+        <action
+            android:id="@+id/action_dashboardIntroFragment_to_reorderTilesFragment"
+            app:destination="@id/bb_dashboard_journey_reorderTilesFragment"
+            app:popUpTo="@id/dashboardJourney" />
+    </dialog>
+
+    <dialog
+        android:id="@+id/bb_dashboard_journey_reorderTilesFragment"
+        android:name="com.backbase.android.journey.dashboard.edit.view.ReorderTilesFragment"
+        android:label="ReorderTilesFragment">
+        <action
+            android:id="@+id/action_bb_dashboard_journey_reorderTilesFragment_to_bb_dashboard_journey_quickActionTileReorderFragment"
+            app:destination="@id/bb_dashboard_journey_quickActionTileReorderFragment"
+            app:launchSingleTop="true" />
+    </dialog>
+    <dialog
+        android:id="@+id/bb_dashboard_journey_quickActionTileReorderFragment"
+        android:name="com.backbase.android.journey.dashboard.edit.view.QuickActionTileReorderFragment"
+        android:label="QuickActionTileReorderFragment"/>
+</navigation>

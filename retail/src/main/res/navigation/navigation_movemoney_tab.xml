@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?><!-- Remove this file when you have all journeys -->
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/navigation_movemoney"
+    app:startDestination="@id/moveMoneyHub">
+
+    <fragment
+        android:id="@+id/moveMoneyHub"
+        android:name="com.backbase.android.retail.journey.more.MoreJourney"
+        android:label="More Journey" />
+
+</navigation>

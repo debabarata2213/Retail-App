@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/business_statements_journey_container"
+    app:startDestination="@id/statementsJourney">
+
+    <fragment
+        android:id="@+id/statementsJourney"
+        android:name="com.backbase.android.retail.journey.accountstatements.AccountStatementsJourney"
+        android:label="Statements Journey" />
+
+</navigation>

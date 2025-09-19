@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <com.google.android.material.bottomsheet.BottomSheetDragHandleView
+        android:id="@+id/transferSheetDragHandle"
+        android:layout_width="0dp"
+        android:layout_height="?minTouchTargetSize"
+        android:layout_gravity="center_horizontal"
+        android:contentDescription="@string/retail_payments_transfer_dialog_drag_handle_content_description"
+        app:layout_constraintHorizontal_bias="0.0"
+        app:layout_constraintVertical_chainStyle="packed"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintBottom_toTopOf="@id/transferSheetOptionsTitle"/>
+
+    <com.google.android.material.textview.MaterialTextView
+        android:id="@+id/transferSheetOptionsTitle"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="?spacerMedium"
+        android:layout_marginBottom="?spacerMedium"
+        android:textAlignment="viewStart"
+        android:textAppearance="?attr/textAppearanceHeadline6"
+        app:layout_constraintBottom_toTopOf="@id/transferSheetRecyclerViewOptions"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/transferSheetDragHandle"
+        tools:text="Transfer" />
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/transferSheetRecyclerViewOptions"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="?spacerMedium"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/transferSheetOptionsTitle" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

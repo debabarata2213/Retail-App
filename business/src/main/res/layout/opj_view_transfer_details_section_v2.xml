@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <View
+        android:id="@+id/sectionSeparator"
+        android:layout_width="0dp"
+        android:layout_height="1dp"
+        android:layout_marginTop="?spacerMedium"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:background="?colorBorderSubtle" />
+
+    <Space
+        android:id="@+id/sectionSpace"
+        android:layout_width="match_parent"
+        android:layout_height="?spacerMedium"
+        app:layout_constraintTop_toBottomOf="@id/sectionSeparator"
+        app:layout_constraintBottom_toTopOf="@id/sectionLabel"
+        />
+
+    <com.google.android.material.textview.MaterialTextView
+        android:id="@+id/sectionLabel"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:textAppearance="?textAppearanceBody2"
+        android:textColor="?colorForegroundSupport"
+        app:layout_constraintTop_toBottomOf="@id/sectionSpace"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <com.google.android.material.textview.MaterialTextView
+        android:id="@+id/sectionValue"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:textAppearance="?textAppearanceBody1Medium"
+        android:textColor="?colorForegroundSupport"
+        android:layout_marginTop="?spacer2XS"
+        app:layout_constraintTop_toBottomOf="@id/sectionLabel"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"/>
+
+    <com.google.android.material.textview.MaterialTextView
+        android:id="@+id/sectionCaption"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:textAppearance="?textAppearanceSubtitle2"
+        android:textColor="?colorForegroundSupport"
+        android:layout_marginTop="?spacer2XS"
+        app:layout_constraintTop_toBottomOf="@id/sectionValue"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"/>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

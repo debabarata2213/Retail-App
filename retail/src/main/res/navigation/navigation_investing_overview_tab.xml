@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/navigation_investing"
+    android:label="Investing Overview tab"
+    app:startDestination="@id/diDashboardScreen">
+
+    <include app:graph="@navigation/wealth_di_dashboard_journey_navigation" />
+
+</navigation>
